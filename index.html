@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#174325" />
+  <title>AgriShield — Sell now or wait?</title>
+  <meta name="description" content="Role-based crop selling advisor helping farmers decide whether to sell today or wait." />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+  <!-- Optional clean fonts with full system fallbacks for offline use -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet map styles (OpenStreetMap) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- ==================== 1. HEADER / TOP PRODUCE BANNER ==================== -->
+  <header class="site-header">
+    <div class="banner-media" aria-hidden="true">
+      <img
+        src="images/produce-banner.jpg"
+        alt="Fresh farm fruits and vegetables harvest"
+        class="banner-photo"
+        data-fallback="banner"
+      />
+      <div class="banner-overlay"></div>
+    </div>
+
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-icon">
+          <img
+            src="icons/icon-512.png"
+            alt="AgriShield logo"
+            class="brand-logo-img"
+            width="64"
+            height="64"
+          />
+        </div>
+        <div>
+          <h1 class="brand-title" data-i18n="brandName">AgriShield</h1>
+          <p class="brand-tagline" data-i18n="tagline">Sell now or wait?</p>
+          <p class="banner-subline" data-i18n="bannerSubline">Fresh produce price advisor for farmers</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="notify-btn"
+          class="notify-btn"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="notify-panel"
+          data-i18n-aria-label="notifyBtnLabel"
+          aria-label="Notifications"
+        >
+          <span class="notify-bell" aria-hidden="true">🔔</span>
+          <span class="notify-btn-text" data-i18n="notifyBtnText">Alerts</span>
+          <span id="notify-badge" class="notify-badge" hidden>0</span>
+        </button>
+
+        <div class="lang-switch" role="group" data-i18n-aria-label="langSwitchLabel" aria-label="Language switch">
+          <button
+            type="button"
+            class="lang-btn is-active"
+            id="btn-lang-en"
+            data-lang="en"
+            aria-pressed="true"
+          >
+            English
+          </button>
+          <button
+            type="button"
+            class="lang-btn"
+            id="btn-lang-ta"
+            data-lang="ta"
+            aria-pressed="false"
+          >
+            தமிழ்
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NOTIFICATIONS PANEL ==================== -->
+  <section
+    id="notify-panel"
+    class="notify-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="notify-panel-title"
+    hidden
+  >
+    <div class="notify-panel-head">
+      <div>
+        <h2 id="notify-panel-title" class="notify-panel-title" data-i18n="notifyPanelTitle">Farmer &amp; Market Alerts</h2>
+        <p class="notify-panel-sub" data-i18n="notifyPanelSub">Price updates, decision alerts, and verification status</p>
+      </div>
+      <button
+        type="button"
+        id="notify-close-btn"
+        class="notify-close-btn"
+        data-i18n-aria-label="notifyCloseLabel"
+        aria-label="Close alerts"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="notify-toolbar">
+      <button type="button" id="enable-browser-notify-btn" class="btn-outline notify-tool-btn" data-i18n="enableBrowserNotify">
+        Enable browser alerts
+      </button>
+      <button type="button" id="mark-all-read-btn" class="btn-outline notify-tool-btn" data-i18n="markAllReadBtn">
+        Mark all read
+      </button>
+    </div>
+
+    <div id="notify-permission-status" class="notify-perm-status" role="status" aria-live="polite" hidden></div>
+
+    <div id="notify-list" class="notify-list" aria-live="polite"></div>
+  </section>
+
+  <main id="main-content" class="container page-main">
+    <!-- ==================== AUTH LOADING STATE ==================== -->
+    <section id="auth-loading" class="card loading-card" role="status" aria-live="polite" hidden>
+      <div class="auth-back-row loading-back-row">
+        <button type="button" id="loading-back-btn" class="back-to-calc-btn" data-i18n="backToCalcBtn">
+          ← Back
+        </button>
+      </div>
+      <p class="loading-text" data-i18n="loadingSession">Checking your account...</p>
+    </section>
+
+    <!-- ==================== LOGIN / SIGNUP / FORGOT PASSWORD VIEW ==================== -->
+    <section id="auth-view" class="auth-shell" aria-labelledby="auth-heading">
+      <!-- Falling fruits & vegetables PNG background layer (behind twigs & content, non-interactive) -->
+      <div id="falling-produce-layer" class="falling-layer" aria-hidden="true"></div>
+
+      <!-- Slender twig decoration: top left corner (behind content, non-interactive) -->
+      <svg class="twig-decor twig-top-left" viewBox="0 0 210 150" fill="none" aria-hidden="true" focusable="false">
+        <path d="M-6 8 C40 16, 88 30, 146 60 C166 70, 180 82, 192 94" stroke="#7d563a" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M52 24 C66 44, 72 60, 74 78" stroke="#8a6244" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M108 42 C126 30, 144 22, 166 18" stroke="#8a6244" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M146 60 C156 44, 168 36, 182 32" stroke="#966f51" stroke-width="1.2" stroke-linecap="round"/>
+
+        <!-- Small soft green leaves -->
+        <g class="sway-leaf sway-delay-1" style="transform-origin: 34px 18px">
+          <path d="M34 18 C22 28, 18 42, 26 52 C38 44, 42 30, 34 18 Z" fill="#6f9f6d"/>
+          <path d="M33 21 C29 31, 27 40, 26 48" stroke="#c8e1c4" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+        </g>
+        <g class="sway-leaf sway-delay-2" style="transform-origin: 70px 30px">
+          <path d="M70 30 C76 14, 90 6, 102 8 C98 22, 86 30, 70 30 Z" fill="#8ab883"/>
+          <path d="M73 28 C82 20, 91 14, 98 10" stroke="#d8ecd3" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+        </g>
+        <g class="sway-leaf sway-delay-3" style="transform-origin: 74px 72px">
+          <path d="M74 72 C62 82, 60 96, 68 104 C80 96, 82 82, 74 72 Z" fill="#5e9061"/>
+        </g>
+        <g class="sway-leaf sway-delay-2" style="transform-origin: 128px 31px">
+          <path d="M128 31 C138 18, 152 14, 162 18 C154 30, 140 34, 128 31 Z" fill="#7cad78"/>
+        </g>
+        <g class="sway-leaf sway-delay-1" style="transform-origin: 136px 55px">
+          <path d="M136 55 C126 68, 126 82, 136 90 C146 80, 146 66, 136 55 Z" fill="#8ab883"/>
+        </g>
+        <g class="sway-leaf sway-delay-3" style="transform-origin: 170px 38px">
+          <path d="M170 38 C182 32, 194 34, 200 42 C188 48, 178 46, 170 38 Z" fill="#6f9f6d"/>
+        </g>
+        <g class="sway-leaf sway-delay-2" style="transform-origin: 184px 86px">
+          <path d="M184 86 C194 82, 204 86, 208 94 C198 98, 188 94, 184 86 Z" fill="#9bc394"/>
+        </g>
+      </svg>
+
+      <!-- Slender twig decoration: bottom right corner (behind content, non-interactive) -->
+      <svg class="twig-decor twig-bottom-right" viewBox="0 0 210 150" fill="none" aria-hidden="true" focusable="false">
+        <g transform="translate(210,150) rotate(180)">
+          <path d="M-6 8 C40 16, 88 30, 146 60 C166 70, 180 82, 192 94" stroke="#7d563a" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M52 24 C66 44, 72 60, 74 78" stroke="#8a6244" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M108 42 C126 30, 144 22, 166 18" stroke="#8a6244" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M146 60 C156 44, 168 36, 182 32" stroke="#966f51" stroke-width="1.2" stroke-linecap="round"/>
+
+          <!-- Small soft green leaves -->
+          <g class="sway-leaf sway-delay-2" style="transform-origin: 34px 18px">
+            <path d="M34 18 C22 28, 18 42, 26 52 C38 44, 42 30, 34 18 Z" fill="#6f9f6d"/>
+            <path d="M33 21 C29 31, 27 40, 26 48" stroke="#c8e1c4" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+          </g>
+          <g class="sway-leaf sway-delay-1" style="transform-origin: 70px 30px">
+            <path d="M70 30 C76 14, 90 6, 102 8 C98 22, 86 30, 70 30 Z" fill="#8ab883"/>
+            <path d="M73 28 C82 20, 91 14, 98 10" stroke="#d8ecd3" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+          </g>
+          <g class="sway-leaf sway-delay-3" style="transform-origin: 74px 72px">
+            <path d="M74 72 C62 82, 60 96, 68 104 C80 96, 82 82, 74 72 Z" fill="#5e9061"/>
+          </g>
+          <g class="sway-leaf sway-delay-1" style="transform-origin: 128px 31px">
+            <path d="M128 31 C138 18, 152 14, 162 18 C154 30, 140 34, 128 31 Z" fill="#7cad78"/>
+          </g>
+          <g class="sway-leaf sway-delay-3" style="transform-origin: 136px 55px">
+            <path d="M136 55 C126 68, 126 82, 136 90 C146 80, 146 66, 136 55 Z" fill="#8ab883"/>
+          </g>
+          <g class="sway-leaf sway-delay-2" style="transform-origin: 170px 38px">
+            <path d="M170 38 C182 32, 194 34, 200 42 C188 48, 178 46, 170 38 Z" fill="#6f9f6d"/>
+          </g>
+          <g class="sway-leaf sway-delay-1" style="transform-origin: 184px 86px">
+            <path d="M184 86 C194 82, 204 86, 208 94 C198 98, 188 94, 184 86 Z" fill="#9bc394"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="auth-layout">
+        <!-- Large green panel with scrolling photo strip, orange kicker, heading & 3 points -->
+        <aside class="auth-showcase">
+          <div id="login-photo-strip" class="photo-strip-wrap" aria-hidden="true"></div>
+
+          <div class="showcase-overlay">
+            <span class="showcase-kicker" data-i18n="showcaseKicker">Smart harvest decisions</span>
+            <h2 class="showcase-title" data-i18n="showcaseTitle">Know the right day to sell your harvest.</h2>
+            <ul class="showcase-points">
+              <li data-i18n="showcasePoint1">Compare Market 1 &amp; Market 2 rates</li>
+              <li data-i18n="showcasePoint2">Include storage &amp; 7-day spoilage</li>
+              <li data-i18n="showcasePoint3">Role-based access for Farmers, Officers &amp; Admin</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="card auth-card">
+        <div class="auth-back-row">
+          <button type="button" id="auth-back-btn" class="back-to-calc-btn" data-i18n="backToCalcBtn">
+            ← Back
+          </button>
+        </div>
+        <div class="auth-logo-wrap">
+          <img
+            src="icons/icon-512.png"
+            alt="AgriShield logo"
+            class="auth-logo-img"
+            width="72"
+            height="72"
+          />
+        </div>
+        <div class="auth-intro">
+          <h2 id="auth-heading" class="section-title" data-i18n="authTitle">Sign in to AgriShield</h2>
+          <p class="section-subtitle" data-i18n="authSubtitle">
+            Log in with your email and password to open your dashboard.
+          </p>
+        </div>
+
+        <!-- Shown when firebase-config.js still contains placeholders -->
+        <div id="firebase-config-notice" class="notice-banner" role="status" hidden>
+          <strong data-i18n="configMissingTitle">Firebase setup needed</strong>
+          <p data-i18n="configMissingBody">
+            Replace the placeholders in firebase-config.js to enable login and saving. You can still test the forecast right now using "Try without login".
+          </p>
+        </div>
+
+        <!-- Shown when opened directly via file:// -->
+        <div id="file-protocol-notice" class="notice-banner" role="status" hidden>
+          <strong data-i18n="fileProtocolTitle">Run from a local server for login</strong>
+          <p data-i18n="fileProtocolBody">
+            Firebase login needs http://localhost (for example VS Code Live Server or python -m http.server). You can still click "Try without login" to test the forecast.
+          </p>
+        </div>
+
+        <!-- Auth Mode Tabs -->
+        <div class="auth-tabs" role="tablist" data-i18n-aria-label="authTabsLabel" aria-label="Account options">
+          <button
+            type="button"
+            role="tab"
+            id="tab-login"
+            class="auth-tab is-active"
+            aria-selected="true"
+            aria-controls="login-form"
+            data-i18n="tabLogin"
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-signup"
+            class="auth-tab"
+            aria-selected="false"
+            aria-controls="signup-form"
+            data-i18n="tabSignup"
+          >
+            Farmer Sign Up
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-reset"
+            class="auth-tab"
+            aria-selected="false"
+            aria-controls="reset-form"
+            data-i18n="tabReset"
+          >
+            Forgot Password
+          </button>
+        </div>
+
+        <!-- Shared Auth Feedback Alerts -->
+        <div id="auth-error" class="form-error-summary" role="alert" hidden></div>
+        <div id="auth-success" class="form-success-summary" role="status" aria-live="polite" hidden></div>
+
+        <!-- LOGIN PANEL -->
+        <form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <div class="field">
+            <label for="login-email" class="field-label" data-i18n="labelEmail">Email</label>
+            <input
+              type="email"
+              id="login-email"
+              class="field-input"
+              autocomplete="email"
+              inputmode="email"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="login-password" class="field-label" data-i18n="labelPassword">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="login-password"
+                class="field-input"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="pw-toggle"
+                data-target="login-password"
+                data-i18n="showPassword"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="check-btn" data-i18n="loginBtn">
+            Login
+          </button>
+
+          <button type="button" id="goto-reset-btn" class="link-btn" data-i18n="forgotLink">
+            Forgot your password?
+          </button>
+        </form>
+
+        <!-- FARMER SIGN UP PANEL -->
+        <form id="signup-form" class="auth-form" role="tabpanel" aria-labelledby="tab-signup" novalidate hidden>
+          <p class="role-note" data-i18n="signupFarmerOnlyNote">
+            Public sign-up creates Farmer accounts only. Passwords are handled securely by Firebase Auth and never stored in Firestore.
+          </p>
+
+          <div class="field">
+            <label for="signup-name" class="field-label" data-i18n="labelFullName">Full name</label>
+            <input
+              type="text"
+              id="signup-name"
+              class="field-input"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="signup-email" class="field-label" data-i18n="labelEmail">Email</label>
+            <input
+              type="email"
+              id="signup-email"
+              class="field-input"
+              autocomplete="email"
+              inputmode="email"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="signup-password" class="field-label" data-i18n="labelPassword">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="signup-password"
+                class="field-input"
+                autocomplete="new-password"
+                minlength="6"
+                required
+              />
+              <button
+                type="button"
+                class="pw-toggle"
+                data-target="signup-password"
+                data-i18n="showPassword"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+            <p class="field-hint" data-i18n="hintPassword">At least 6 characters.</p>
+          </div>
+
+          <div class="field">
+            <label for="signup-confirm" class="field-label" data-i18n="labelConfirmPassword">Confirm password</label>
+            <input
+              type="password"
+              id="signup-confirm"
+              class="field-input"
+              autocomplete="new-password"
+              minlength="6"
+              required
+            />
+          </div>
+
+          <button type="submit" id="signup-submit-btn" class="check-btn" data-i18n="signupBtn">
+            Create Farmer Account
+          </button>
+        </form>
+
+        <!-- FORGOT PASSWORD PANEL -->
+        <form id="reset-form" class="auth-form" role="tabpanel" aria-labelledby="tab-reset" novalidate hidden>
+          <p class="field-hint" data-i18n="resetHelpText">
+            Enter your account email. We will send a password reset link.
+          </p>
+
+          <div class="field">
+            <label for="reset-email" class="field-label" data-i18n="labelEmail">Email</label>
+            <input
+              type="email"
+              id="reset-email"
+              class="field-input"
+              autocomplete="email"
+              inputmode="email"
+              required
+            />
+          </div>
+
+          <button type="submit" id="reset-submit-btn" class="check-btn" data-i18n="sendResetBtn">
+            Send reset link
+          </button>
+        </form>
+
+        <div class="auth-divider">
+          <span data-i18n="orWord">or</span>
+        </div>
+
+        <button type="button" id="google-signin-btn" class="google-btn">
+          <svg class="google-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span data-i18n="googleSignInBtn">Sign in with Google</span>
+        </button>
+
+        <button type="button" id="try-guest-btn" class="guest-btn">
+          <span data-i18n="tryGuestBtn">Try without login</span>
+          <span class="guest-btn-sub" data-i18n="tryGuestSub">Open forecast now (nothing saved)</span>
+        </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SIGNED-IN / GUEST APP VIEW ==================== -->
+    <div id="app-view" class="app-view" hidden>
+      <!-- Session Toolbar -->
+      <section id="session-bar" class="session-bar" aria-label="Account status">
+        <div class="session-info">
+          <span id="session-role-badge" class="role-badge role-guest"></span>
+          <div class="session-user-text">
+            <strong id="session-user-name" class="session-user-name"></strong>
+            <span id="session-user-email" class="session-user-email"></span>
+          </div>
+        </div>
+        <div class="session-actions">
+          <button type="button" id="guest-login-btn" class="btn-outline" data-i18n="guestLoginBtn" hidden>
+            Login / Sign up
+          </button>
+          <button type="button" id="logout-btn" class="btn-outline btn-danger-outline" data-i18n="logoutBtn" hidden>
+            Logout
+          </button>
+        </div>
+      </section>
+
+      <!-- Global dashboard feedback -->
+      <div id="dashboard-feedback" class="form-success-summary" role="status" aria-live="polite" hidden></div>
+      <div id="dashboard-error" class="form-error-summary" role="alert" hidden></div>
+
+      <!-- ==================== WORKSPACE: FARMER & GUEST ==================== -->
+      <div id="farmer-workspace" class="workspace-stack" hidden>
+        <!-- Slim one-line guest unsaved notice -->
+        <div id="guest-mode-banner" class="notice-banner guest-slim-banner" role="status" hidden>
+          <span class="guest-slim-badge" data-i18n="guestBannerTitle">Guest preview mode</span>
+          <span class="guest-slim-text" data-i18n="guestBannerSlim">
+            Results are not saved — log in or sign up as a Farmer to save history.
+          </span>
+        </div>
+
+        <!-- Short Hero Banner -->
+        <section class="hero-banner" aria-labelledby="hero-banner-heading">
+          <img
+            src="images/banner.jpg"
+            alt="Fresh farm vegetables harvest"
+            class="hero-banner-photo"
+            data-fallback="hero-banner"
+          />
+          <div class="hero-banner-overlay" aria-hidden="true"></div>
+          <div class="hero-banner-content">
+            <div>
+              <h2 id="hero-banner-heading" class="hero-banner-title" data-i18n="tagline">Sell now or wait?</h2>
+              <p class="hero-banner-sub" data-i18n="heroBannerSub">
+                Compare today's mandi rate with 7-day storage and spoilage in seconds.
+              </p>
+            </div>
+            <button type="button" id="hero-check-crop-btn" class="hero-cta-btn">
+              <span data-i18n="heroCheckCropBtn">Check my crop</span>
+              <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== SMART SEARCH (FULL WIDTH, ACCESSIBLE LABEL) ==================== -->
+        <section class="card search-card" aria-labelledby="search-heading">
+          <h2 id="search-heading" class="sr-only" data-i18n="searchTitle">Search crops &amp; markets</h2>
+
+          <div class="search-bar-row">
+            <label for="agri-search-input" class="sr-only" data-i18n="searchInputLabel">Search crops and markets</label>
+            <div class="search-input-wrap">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input
+                type="search"
+                id="agri-search-input"
+                class="field-input search-input"
+                autocomplete="off"
+                data-i18n-placeholder="searchPlaceholder"
+                placeholder="Search crop or market (e.g. Onion, வெங்காயம், Koyambedu)..."
+              />
+              <button
+                type="button"
+                id="search-clear-btn"
+                class="search-clear-btn"
+                data-i18n-aria-label="searchClearLabel"
+                aria-label="Clear search"
+                hidden
+              >
+                ×
+              </button>
+            </div>
+
+            <!-- Voice search (hidden automatically by JS if Web Speech API is unsupported) -->
+            <button
+              type="button"
+              id="voice-search-btn"
+              class="search-tool-btn"
+              data-i18n-aria-label="voiceSearchLabel"
+              aria-label="Voice search"
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">🎤</span>
+              <span class="tool-btn-text" data-i18n="voiceSearchBtn">Voice</span>
+            </button>
+
+            <!-- Image search (camera / upload for Teachable Machine model) -->
+            <button
+              type="button"
+              id="image-search-btn"
+              class="search-tool-btn"
+              data-i18n-aria-label="imageSearchLabel"
+              aria-label="Image search"
+            >
+              <span aria-hidden="true">📷</span>
+              <span class="tool-btn-text" data-i18n="imageSearchBtn">Photo</span>
+            </button>
+            <input
+              type="file"
+              id="image-search-input"
+              accept="image/*"
+              capture="environment"
+              hidden
+            />
+          </div>
+
+          <!-- Voice heard transcript box so user can review & edit -->
+          <div id="voice-heard-box" class="voice-heard-box" role="status" aria-live="polite" hidden></div>
+
+          <!-- Image classification preview + confirmation box -->
+          <div id="image-result-box" class="image-result-box" role="status" aria-live="polite" hidden></div>
+
+          <!-- Live search results for crops & markets -->
+          <div id="search-results-box" class="search-results-box" hidden></div>
+        </section>
+
+        <!-- ==================== THREE QUICK SUMMARY CARDS ==================== -->
+        <section class="quick-cards-grid" aria-labelledby="quick-cards-heading">
+          <h2 id="quick-cards-heading" class="sr-only" data-i18n="quickCardsHeading">Quick overview</h2>
+
+          <!-- Card 1: Today's Price -->
+          <article class="quick-card">
+            <div class="quick-card-top">
+              <span class="quick-card-label" data-i18n="quickTodayPriceTitle">Today's price</span>
+              <span id="quick-price-pill" class="sample-pill small" data-i18n="sampleBadge">Sample data</span>
+            </div>
+            <strong id="quick-price-value" class="quick-card-val">—</strong>
+            <span id="quick-price-sub" class="quick-card-sub"></span>
+          </article>
+
+          <!-- Card 2: Nearby Market -->
+          <article class="quick-card">
+            <div class="quick-card-top">
+              <span class="quick-card-label" data-i18n="quickNearbyTitle">Nearby market</span>
+              <span id="quick-market-pill" class="sample-pill small" data-i18n="sampleBadge">Sample data</span>
+            </div>
+            <strong id="quick-market-value" class="quick-card-val">—</strong>
+            <span id="quick-market-sub" class="quick-card-sub"></span>
+          </article>
+
+          <!-- Card 3: Weather -->
+          <article class="quick-card">
+            <div class="quick-card-top">
+              <span class="quick-card-label" data-i18n="quickWeatherTitle">Weather</span>
+              <span class="weather-source-badge small-badge" data-i18n="weatherOpenMeteoBadge">Open-Meteo</span>
+            </div>
+            <strong id="quick-weather-value" class="quick-card-val" data-i18n="notAvailable">Not available</strong>
+            <span id="quick-weather-sub" class="quick-card-sub" data-i18n="quickWeatherHint">
+              Select a district or use location below
+            </span>
+          </article>
+        </section>
+
+        <!-- ==================== CHOOSE YOUR CROP GRID ==================== -->
+        <section class="card crop-section" aria-labelledby="crop-heading">
+          <div class="card-header">
+            <h2 id="crop-heading" class="section-title" data-i18n="cropGridTitle">Choose your crop</h2>
+            <p class="section-subtitle" data-i18n="cropGridSubtitle">
+              Choose a category and select a crop with available data.
+            </p>
+          </div>
+          <div id="crop-category-tabs" class="crop-tabs" role="tablist" data-i18n-aria-label="cropCategoriesLabel" aria-label="Crop categories"></div>
+          <div id="crop-grid" class="crop-grid"></div>
+          <div id="crop-data-notice" class="district-unavailable-banner crop-notice" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <!-- Sample / Live data notice bar -->
+        <div class="sample-bar" role="status" aria-live="polite">
+          <div class="sample-bar-left">
+            <span class="sample-pill" id="data-source-pill" data-i18n="sampleBadge">Sample data</span>
+            <span class="sample-note" id="sample-updated-text"></span>
+          </div>
+          <div class="sample-controls" hidden>
+            <label for="data-mode-select" class="sample-mode-label" data-i18n="previewDataLabel">Preview data:</label>
+            <select id="data-mode-select" class="sample-mode-select">
+              <option value="fresh" data-i18n="modeFresh">Fresh sample</option>
+              <option value="stale" data-i18n="modeStale">Old sample</option>
+              <option value="missing" data-i18n="modeMissing">Missing forecast</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Low confidence warning banner (shown when getForecast marks data old or missing) -->
+        <section
+          id="confidence-warning"
+          class="warning-banner"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        >
+          <div class="warning-icon" aria-hidden="true">!</div>
+          <div class="warning-body">
+            <h2 class="warning-title" id="warning-title"></h2>
+            <p class="warning-text" id="warning-text"></p>
+          </div>
+        </section>
+
+        <!-- MAIN CALCULATOR GRID (laptop+: form left, result right) -->
+        <div class="calc-layout">
+        <!-- 2. FORM -->
+        <section class="card form-card" id="input-form-card" aria-labelledby="form-heading">
+          <div class="card-header">
+            <h2 id="form-heading" class="section-title" data-i18n="formTitle">Enter your harvest details</h2>
+            <p class="section-subtitle" id="form-subtitle-text" data-i18n="formSubtitle">
+              Compare selling today versus waiting.
+            </p>
+          </div>
+
+          <form id="calc-form" novalidate>
+            <!-- District selector above the form -->
+            <div class="district-form-bar">
+              <div class="field">
+                <label for="harvest-district-select" class="field-label" data-i18n="labelDistrict">District</label>
+                <select
+                  id="harvest-district-select"
+                  name="district"
+                  class="field-input field-select"
+                ></select>
+                <p class="field-hint" id="hint-district" data-i18n="hintDistrict">
+                  Choose your district to load local markets and typical transport costs (sample data).
+                </p>
+              </div>
+              <div id="district-data-notice" class="district-unavailable-banner" role="status" aria-live="polite" hidden></div>
+            </div>
+
+            <div id="form-error-summary" class="form-error-summary" role="alert" tabindex="-1" hidden></div>
+
+            <div class="form-grid">
+              <!-- Quantity -->
+              <div class="field">
+                <label for="quantity" class="field-label" data-i18n="labelQuantity">Quantity (quintals)</label>
+                <input
+                  type="number"
+                  id="quantity"
+                  name="quantity"
+                  inputmode="decimal"
+                  step="any"
+                  min="0"
+                  value="50"
+                  aria-describedby="hint-quantity err-quantity"
+                  class="field-input"
+                  required
+                />
+                <p class="field-hint" id="hint-quantity" data-i18n="hintQuantity">1 quintal = 100 kg</p>
+                <p class="field-error" id="err-quantity" role="alert" hidden></p>
+              </div>
+
+              <!-- Storage type -->
+              <div class="field">
+                <label for="storage-type" class="field-label" data-i18n="labelStorageType">Storage type</label>
+                <select
+                  id="storage-type"
+                  name="storageType"
+                  aria-describedby="hint-storage-type err-storage-type"
+                  class="field-input field-select"
+                  required
+                >
+                  <option value="open" data-i18n="storageOpen">Open shed / floor</option>
+                  <option value="ventilated" data-i18n="storageVentilated" selected>Ventilated store (chawl)</option>
+                  <option value="cold" data-i18n="storageCold">Cold storage</option>
+                </select>
+                <p class="field-hint" id="hint-storage-type" data-i18n="hintStorageType">
+                  Typical values update automatically; you can edit them.
+                </p>
+                <p class="field-error" id="err-storage-type" role="alert" hidden></p>
+              </div>
+
+              <!-- Storage cost -->
+              <div class="field">
+                <label for="storage-cost" class="field-label" data-i18n="labelStorageCost">
+                  Storage cost (₹ / quintal / day)
+                </label>
+                <input
+                  type="number"
+                  id="storage-cost"
+                  name="storageCost"
+                  inputmode="decimal"
+                  step="any"
+                  min="0"
+                  value="8"
+                  aria-describedby="hint-storage-cost err-storage-cost"
+                  class="field-input"
+                  required
+                />
+                <p class="field-hint" id="hint-storage-cost" data-i18n="hintStorageCost">
+                  Rent, handling, or cooling per quintal per day.
+                </p>
+                <p class="field-error" id="err-storage-cost" role="alert" hidden></p>
+              </div>
+
+              <!-- Spoilage % -->
+              <div class="field">
+                <label for="spoilage" id="label-spoilage" class="field-label" data-i18n="labelSpoilage">
+                  Spoilage for 7 days (%)
+                </label>
+                <input
+                  type="number"
+                  id="spoilage"
+                  name="spoilage"
+                  inputmode="decimal"
+                  step="any"
+                  min="0"
+                  max="100"
+                  value="5"
+                  aria-describedby="hint-spoilage err-spoilage"
+                  class="field-input"
+                  required
+                />
+                <p class="field-hint" id="hint-spoilage" data-i18n="hintSpoilage">
+                  Weight loss or rot expected in 7 days (0 to 100%).
+                </p>
+                <p class="field-error" id="err-spoilage" role="alert" hidden></p>
+              </div>
+
+              <!-- Transport Market 1 -->
+              <div class="field">
+                <label for="transport-1" class="field-label" id="label-transport-1">
+                  Transport to Market 1 (₹ / quintal)
+                </label>
+                <input
+                  type="number"
+                  id="transport-1"
+                  name="transport1"
+                  inputmode="decimal"
+                  step="any"
+                  min="0"
+                  value="60"
+                  aria-describedby="hint-transport-1 err-transport-1"
+                  class="field-input"
+                  required
+                />
+                <p class="field-hint" id="hint-transport-1" data-i18n="hintTransport">
+                  Loading, unloading, and vehicle fare per quintal.
+                </p>
+                <p class="field-error" id="err-transport-1" role="alert" hidden></p>
+              </div>
+
+              <!-- Transport Market 2 -->
+              <div class="field">
+                <label for="transport-2" class="field-label" id="label-transport-2">
+                  Transport to Market 2 (₹ / quintal)
+                </label>
+                <input
+                  type="number"
+                  id="transport-2"
+                  name="transport2"
+                  inputmode="decimal"
+                  step="any"
+                  min="0"
+                  value="110"
+                  aria-describedby="hint-transport-2 err-transport-2"
+                  class="field-input"
+                  required
+                />
+                <p class="field-hint" id="hint-transport-2" data-i18n="hintTransport">
+                  Loading, unloading, and vehicle fare per quintal.
+                </p>
+                <p class="field-error" id="err-transport-2" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <!-- Manual "Your price" entry (shown when market data is missing) -->
+            <div id="manual-price-box" class="manual-price-box" hidden>
+              <div class="manual-price-head">
+                <span class="your-price-pill" data-i18n="yourPriceBadge">Your price</span>
+                <p class="manual-price-sub" data-i18n="yourPriceSubtitle">
+                  Market data is missing. Enter your own prices per quintal to calculate.
+                </p>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="manual-today-1" class="field-label" id="label-manual-today-1">
+                    Market 1 today price (₹ / quintal)
+                  </label>
+                  <input
+                    type="number"
+                    id="manual-today-1"
+                    name="manualToday1"
+                    inputmode="decimal"
+                    step="any"
+                    min="0"
+                    class="field-input"
+                  />
+                  <p class="field-error" id="err-manual-today-1" role="alert" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="manual-today-2" class="field-label" id="label-manual-today-2">
+                    Market 2 today price (₹ / quintal)
+                  </label>
+                  <input
+                    type="number"
+                    id="manual-today-2"
+                    name="manualToday2"
+                    inputmode="decimal"
+                    step="any"
+                    min="0"
+                    class="field-input"
+                  />
+                  <p class="field-error" id="err-manual-today-2" role="alert" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="manual-future-1" class="field-label" id="label-manual-future-1">
+                    Market 1 expected future price (₹ / quintal)
+                  </label>
+                  <input
+                    type="number"
+                    id="manual-future-1"
+                    name="manualFuture1"
+                    inputmode="decimal"
+                    step="any"
+                    min="0"
+                    class="field-input"
+                  />
+                  <p class="field-error" id="err-manual-future-1" role="alert" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="manual-future-2" class="field-label" id="label-manual-future-2">
+                    Market 2 expected future price (₹ / quintal)
+                  </label>
+                  <input
+                    type="number"
+                    id="manual-future-2"
+                    name="manualFuture2"
+                    inputmode="decimal"
+                    step="any"
+                    min="0"
+                    class="field-input"
+                  />
+                  <p class="field-error" id="err-manual-future-2" role="alert" hidden></p>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" id="check-btn" class="check-btn">
+              <span data-i18n="checkButton">Check</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- 3. RESULT CARD -->
+        <section
+          id="result-section"
+          class="card result-card"
+          aria-labelledby="result-heading"
+          aria-live="polite"
+          tabindex="-1"
+          hidden
+        >
+          <div class="result-top">
+            <div>
+              <p class="result-kicker" id="result-heading" data-i18n="resultHeading">Best option for you</p>
+              <h2 class="result-option" id="result-option"></h2>
+            </div>
+
+            <div id="risk-badge" class="risk-badge risk-green">
+              <span class="risk-dot" aria-hidden="true"></span>
+              <span id="risk-label-text"></span>
+            </div>
+          </div>
+
+          <div class="result-money-box">
+            <span class="money-label" data-i18n="moneyInHandLabel">Money in hand</span>
+            <span class="money-value" id="result-money"></span>
+            <span class="money-sub" id="result-money-sub"></span>
+          </div>
+
+          <p class="result-reason" id="result-reason"></p>
+          <div class="result-meta" id="result-meta"></div>
+
+          <div id="result-share-area" class="result-share-area" hidden>
+            <div class="result-share-actions">
+              <button type="button" id="share-result-btn" class="btn-outline share-btn" hidden>
+                <span aria-hidden="true">📤</span>
+                <span data-i18n="shareResultBtn">Share result</span>
+              </button>
+              <a
+                id="share-whatsapp-link"
+                class="btn-outline share-btn share-whatsapp-btn"
+                href="https://wa.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                <span aria-hidden="true">💬</span>
+                <span data-i18n="shareWhatsappBtn">Share on WhatsApp</span>
+              </a>
+              <button type="button" id="share-copy-btn" class="btn-outline share-btn" hidden>
+                <span aria-hidden="true">📋</span>
+                <span data-i18n="shareCopyBtn">Copy text</span>
+              </button>
+            </div>
+            <p id="share-status-msg" class="share-status-msg" role="status" aria-live="polite" hidden></p>
+          </div>
+
+          <p id="save-result-status" class="save-status-note" hidden></p>
+        </section>
+        </div>
+
+        <!-- 4. DETAILS -->
+        <section id="details-section" class="details-stack" hidden>
+          <!-- 4a. Comparison Table -->
+          <article class="card table-card" aria-labelledby="table-heading">
+            <div class="card-header">
+              <h2 id="table-heading" class="section-title" data-i18n="tableTitle">Market comparison</h2>
+              <p class="section-subtitle" data-i18n="tableSubtitle">
+                Net money in hand after transport, storage, and spoilage.
+              </p>
+            </div>
+
+            <p class="table-scroll-hint" data-i18n="scrollHint">Swipe sideways to view all columns →</p>
+
+            <div
+              class="table-wrap"
+              role="region"
+              aria-labelledby="table-heading"
+              tabindex="0"
+            >
+              <table class="comp-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="sticky-col" data-i18n="colMarket">Market</th>
+                    <th scope="col" class="num-col" data-i18n="colToday">Today</th>
+                    <th scope="col" class="num-col" id="col-7-low" data-i18n="col7Low">7 days: Low</th>
+                    <th scope="col" class="num-col" id="col-7-expected" data-i18n="col7Expected">7 days: Expected</th>
+                    <th scope="col" class="num-col" id="col-7-high" data-i18n="col7High">7 days: High</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison-tbody"></tbody>
+              </table>
+            </div>
+
+            <p class="cost-note" id="cost-breakdown-note"></p>
+          </article>
+
+          <!-- 4b. Price History Chart -->
+          <article class="card chart-card" aria-labelledby="chart-heading">
+            <div class="card-header chart-header">
+              <div>
+                <h2 id="chart-heading" class="section-title" data-i18n="chartTitle">Price history &amp; 7-day forecast</h2>
+                <p class="section-subtitle" id="chart-subtitle-text" data-i18n="chartSubtitle">
+                  Mandi price (₹ per quintal). Dashed line shows sample forecast.
+                </p>
+              </div>
+              <span class="sample-pill small" id="chart-source-pill" data-i18n="sampleBadge">Sample data</span>
+            </div>
+
+            <div class="chart-legend" id="chart-legend"></div>
+
+            <div class="chart-wrap">
+              <svg
+                id="price-chart"
+                class="price-chart"
+                role="img"
+                aria-labelledby="chart-heading chart-desc"
+              >
+                <desc id="chart-desc"></desc>
+              </svg>
+            </div>
+
+            <div class="chart-summary-grid" id="chart-summary"></div>
+          </article>
+        </section>
+
+        <!-- ==================== 5. NEARBY MARKETS (GEOLOCATION + LEAFLET) ==================== -->
+        <section id="nearby-markets-section" class="card nearby-card" aria-labelledby="nearby-heading">
+          <div class="card-header section-header-row">
+            <div>
+              <h2 id="nearby-heading" class="section-title" data-i18n="nearbyTitle">Nearby markets</h2>
+              <p class="section-subtitle" id="nearby-subtitle-text" data-i18n="nearbySubtitle">
+                Find the 3 closest markets. Your location is never saved.
+              </p>
+            </div>
+            <span class="sample-pill" data-i18n="sampleBadge">Sample data</span>
+          </div>
+
+          <div class="nearby-controls">
+            <button type="button" id="use-location-btn" class="btn-primary-sm nearby-loc-btn">
+              <span aria-hidden="true">📍</span>
+              <span data-i18n="useLocationBtn">Use my location</span>
+            </button>
+
+            <div class="district-picker" id="district-picker" hidden>
+              <label for="district-select" class="field-label district-label" data-i18n="chooseDistrictLabel">
+                Or choose a district:
+              </label>
+              <select id="district-select" class="field-input field-select district-select"></select>
+            </div>
+          </div>
+
+          <div id="nearby-status" class="nearby-status" role="status" aria-live="polite" hidden></div>
+
+          <div id="nearby-results-wrap" class="nearby-results-wrap" hidden>
+            <p class="straight-line-note" data-i18n="straightLineNote">
+              Distances shown are straight-line distances (not road distance).
+            </p>
+            <div class="nearby-layout">
+              <div id="nearby-map" class="nearby-map" role="region" data-i18n-aria-label="nearbyMapLabel" aria-label="Nearby markets map"></div>
+              <div id="nearby-list" class="nearby-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. REGIONAL WEATHER (OPEN-METEO) ==================== -->
+        <section id="regional-weather-section" class="card weather-card" aria-labelledby="weather-heading">
+          <div class="card-header section-header-row">
+            <div>
+              <h2 id="weather-heading" class="section-title" data-i18n="weatherTitle">Regional weather</h2>
+              <p class="section-subtitle" data-i18n="weatherSubtitle">
+                Live temperature, humidity, rain, and 7-day farm alerts for Tamil Nadu.
+              </p>
+            </div>
+            <span class="weather-source-badge" data-i18n="weatherOpenMeteoBadge">Open-Meteo</span>
+          </div>
+
+          <div class="nearby-controls">
+            <button type="button" id="weather-use-location-btn" class="btn-primary-sm nearby-loc-btn">
+              <span aria-hidden="true">📍</span>
+              <span data-i18n="useLocationBtn">Use my location</span>
+            </button>
+
+            <div class="district-picker" hidden>
+              <label for="weather-district-select" class="field-label district-label" data-i18n="weatherDistrictLabel">
+                Or choose a Tamil Nadu district:
+              </label>
+              <select id="weather-district-select" class="field-input field-select district-select"></select>
+            </div>
+          </div>
+
+          <div id="weather-status" class="weather-status" role="status" aria-live="polite"></div>
+
+          <div id="weather-content" class="weather-content" hidden>
+            <div id="weather-warnings" class="weather-warnings"></div>
+            <div id="weather-current-grid" class="weather-current-grid"></div>
+
+            <h3 class="weather-forecast-heading" data-i18n="weather7DayTitle">7-day forecast</h3>
+            <div id="weather-forecast-grid" class="weather-forecast-grid"></div>
+
+            <p id="weather-source-meta" class="weather-source-meta"></p>
+          </div>
+        </section>
+
+        <!-- FARMER PAST RESULTS (only shown when signed in as Farmer) -->
+        <section id="farmer-history-section" class="card" aria-labelledby="history-heading" hidden>
+          <div class="card-header section-header-row">
+            <div>
+              <h2 id="history-heading" class="section-title" data-i18n="historyTitle">My past results</h2>
+              <p class="section-subtitle" data-i18n="historySubtitle">
+                Only you (and your assigned field officer) can view your saved crop records.
+              </p>
+            </div>
+            <button type="button" id="refresh-history-btn" class="btn-outline" data-i18n="refreshBtn">
+              Refresh
+            </button>
+          </div>
+          <div id="farmer-history-list" class="record-list"></div>
+        </section>
+      </div>
+
+      <!-- ==================== WORKSPACE: FIELD OFFICER ==================== -->
+      <div id="officer-workspace" class="workspace-stack" hidden>
+        <section class="card" aria-labelledby="officer-farmers-heading">
+          <div class="card-header section-header-row">
+            <div>
+              <h2 id="officer-farmers-heading" class="section-title" data-i18n="officerTitle">Assigned farmers</h2>
+              <p class="section-subtitle" data-i18n="officerSubtitle">
+                Review and verify crop and storage details submitted by your assigned farmers.
+              </p>
+            </div>
+            <button type="button" id="refresh-officer-btn" class="btn-outline" data-i18n="refreshBtn">
+              Refresh
+            </button>
+          </div>
+
+          <div id="officer-farmers-list" class="record-list officer-farmers-grid"></div>
+        </section>
+
+        <section class="card" aria-labelledby="officer-markets-heading">
+          <div class="card-header">
+            <h2 id="officer-markets-heading" class="section-title" data-i18n="updatePricesTitle">Update market prices</h2>
+            <p class="section-subtitle" data-i18n="updatePricesSubtitle">
+              Publish today's mandi rate and 7-day forecast for Market 1 and Market 2.
+            </p>
+          </div>
+          <div id="officer-market-editor" class="market-editor-grid"></div>
+        </section>
+      </div>
+
+      <!-- ==================== WORKSPACE: ADMIN ==================== -->
+      <div id="admin-workspace" class="workspace-stack" hidden>
+        <section class="stats-grid" id="admin-stats" aria-label="User counts"></section>
+
+        <section class="card" aria-labelledby="admin-users-heading">
+          <div class="card-header section-header-row">
+            <div>
+              <h2 id="admin-users-heading" class="section-title" data-i18n="adminUsersTitle">Manage users &amp; roles</h2>
+              <p class="section-subtitle" data-i18n="adminUsersSubtitle">
+                Assign roles (Farmer, Field officer, Admin) and link farmers to a field officer.
+              </p>
+            </div>
+            <button type="button" id="refresh-admin-btn" class="btn-outline" data-i18n="refreshBtn">
+              Refresh
+            </button>
+          </div>
+
+          <p class="role-note" data-i18n="adminSelfRoleNote">
+            For safety, you cannot change your own role here. Firestore rules also block self-role changes.
+          </p>
+
+          <div id="admin-users-list" class="admin-users-list"></div>
+        </section>
+
+        <section class="card" aria-labelledby="admin-markets-heading">
+          <div class="card-header">
+            <h2 id="admin-markets-heading" class="section-title" data-i18n="updatePricesTitle">Update market prices</h2>
+            <p class="section-subtitle" data-i18n="updatePricesSubtitle">
+              Publish today's mandi rate and 7-day forecast for Market 1 and Market 2.
+            </p>
+          </div>
+          <div id="admin-market-editor" class="market-editor-grid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FLOATING ASK AGRISHIELD ASSISTANT ==================== -->
+  <button
+    type="button"
+    id="ask-agrishield-btn"
+    class="ask-fab"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="assistant-panel"
+  >
+    <span class="ask-fab-icon" aria-hidden="true">💬</span>
+    <span data-i18n="askFabLabel">Ask AgriShield</span>
+  </button>
+
+  <section
+    id="assistant-panel"
+    class="assistant-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="assistant-title"
+    hidden
+  >
+    <div class="assistant-header">
+      <div>
+        <h2 id="assistant-title" class="assistant-title" data-i18n="assistantTitle">AgriShield Assistant</h2>
+        <p class="assistant-subtitle" data-i18n="assistantSubtitle">Ask by text or voice in your chosen language</p>
+      </div>
+      <button
+        type="button"
+        id="assistant-close-btn"
+        class="assistant-close"
+        data-i18n-aria-label="assistantCloseLabel"
+        aria-label="Close assistant"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="assistant-samples" id="assistant-samples"></div>
+
+    <div id="assistant-status" class="assistant-status" role="status" aria-live="polite" hidden></div>
+
+    <div id="assistant-messages" class="assistant-messages" aria-live="polite"></div>
+
+    <form id="assistant-form" class="assistant-composer" novalidate>
+      <div class="assistant-input-row">
+        <label for="assistant-input" class="sr-only" data-i18n="assistantInputLabel">Ask a question</label>
+        <input
+          type="text"
+          id="assistant-input"
+          class="assistant-input"
+          maxlength="500"
+          autocomplete="off"
+          data-i18n-placeholder="assistantPlaceholder"
+          placeholder="Ask about selling onions or filling the form..."
+        />
+        <button
+          type="button"
+          id="assistant-mic-btn"
+          class="assistant-icon-btn"
+          data-i18n-aria-label="micStartLabel"
+          aria-label="Speak your question"
+          aria-pressed="false"
+        >
+          🎤
+        </button>
+        <button type="submit" id="assistant-send-btn" class="assistant-send-btn" data-i18n="assistantSendBtn">
+          Send
+        </button>
+      </div>
+      <div class="assistant-composer-meta">
+        <span id="assistant-char-count" class="assistant-char-count">0 / 500</span>
+        <span class="assistant-safe-note" data-i18n="assistantGroundingNote">Uses only your app numbers</span>
+      </div>
+    </form>
+  </section>
+
+  <!-- Leaflet, TensorFlow.js & Teachable Machine libraries (with graceful offline fallback) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+
+  <script src="weather-config.js"></script>
+  <script src="script.js"></script>
+  <script src="notifications.js"></script>
+  <script src="discovery.js"></script>
+  <script src="weather.js"></script>
+  <script src="assistant.js"></script>
+  <script type="module" src="auth.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("/sw.js", { scope: "/" })
+          .then((reg) => {
+            reg.update().catch(() => {});
+          })
+          .catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

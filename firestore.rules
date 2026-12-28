@@ -1,0 +1,504 @@
+rules_version = '2';
+
+// ===============================================================
+// AgriShield — Cloud Firestore Security Rules (Standard Edition)
+// ===============================================================
+// Prototype ruleset — review, test in the Firebase Emulator Suite,
+// and harden further before deploying broadly to production.
+//
+// Global Security Invariants:
+//   - Default deny on all unspecified collections/documents.
+//   - Every read/write requires Firebase Authentication (request.auth != null).
+//     Guest "Try without login" mode uses local sample data only.
+//   - Roles ('farmer', 'officer', 'admin') are ALWAYS read from
+//     /users/$(request.auth.uid).data.role (guarded by exists()).
+//   - Never store passwords in Firestore. Strict hasAll/hasOnly key
+//     whitelists reject password-like fields (password, pass,
+//     passwordHash, pwd) and any extraneous fields on every write.
+//   - Validator functions are enforced on BOTH create and update.
+//
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users/{uid}
+// Document ID: Firebase Auth UID
+// Contains PII (email) — strictly restricted to owner, assigned
+// officer (for assigned farmers), and admin. Never public/blanket read.
+// Fields (exact whitelist; lastLoginAt optional for legacy/manually provisioned docs):
+//   - uid: string (1..128, equals document ID, immutable)
+//   - name: string (1..100)
+//   - email: string (3..254, valid format, matches Auth token on create, immutable)
+//   - role: string ('farmer' | 'officer' | 'admin'; 'farmer' on create; admin-only for other users)
+//   - assignedOfficerId: string (1..128, must reference an existing 'officer' user != uid) | null (null on create)
+//   - createdAt: timestamp (equals request.time on create, immutable)
+//   - updatedAt: timestamp (equals request.time on create and update)
+//   - lastLoginAt: timestamp (optional in schema for legacy docs; required == request.time on create;
+//                             may only be set by owner on self-update to == request.time)
+//
+// Collection: forecasts/{forecastId}
+// Document ID: auto-generated or client-assigned ID
+// Fields (all required; exact whitelist):
+//   - farmerId: string (1..128, equals request.auth.uid on create, immutable)
+//   - farmerName: string (1..100, immutable)
+//   - inputs: map (exact keys: quantity, storageType, storageCost, spoilage, transport1, transport2)
+//       - quantity: number (> 0, <= 1000000)
+//       - storageType: string ('open' | 'ventilated' | 'cold')
+//       - storageCost: number (>= 0, <= 100000)
+//       - spoilage: number (>= 0, <= 100)
+//       - transport1: number (>= 0, <= 100000)
+//       - transport2: number (>= 0, <= 100000)
+//   - result: map (immutable; exact keys: bestAction, bestMarketId, bestMarketName,
+//                  moneyInHand, riskLevel, reason, sellableQty, totalStorageCost, dataSource)
+//       - bestAction: string ('today' | 'wait')
+//       - bestMarketId: string (1..64)
+//       - bestMarketName: string (1..120)
+//       - moneyInHand: number (-1e12..1e12; bounded to block NaN/Infinity while allowing net loss)
+//       - riskLevel: string ('green' | 'yellow' | 'red')
+//       - reason: string (<= 1000)
+//       - sellableQty: number (>= 0, <= 1000000)
+//       - totalStorageCost: number (>= 0, <= 700000000000)
+//       - dataSource: string ('sample' | 'live')
+//   - verified: bool (false on create; assigned officer may update)
+//   - verificationNote: string (<= 500; '' on create; assigned officer may update)
+//   - verifiedBy: string (1..128) | null (null on create; == request.auth.uid on officer update)
+//   - verifiedAt: timestamp | null (null on create; == request.time on officer update)
+//   - createdAt: timestamp (equals request.time on create, immutable)
+//
+// Collection: markets/{marketId}
+// Document ID: restricted to 'market1' | 'market2'
+// Fields (all required; exact whitelist):
+//   - id: string (equals marketId)
+//   - nameEn: string (1..100)
+//   - nameTa: string (1..100)
+//   - color: string (1..30)
+//   - todayPrice: number (> 0, <= 100000)
+//   - history: list of numbers (size 1..30; each >= 0, <= 100000)
+//   - forecast7d: null | map (exact keys: low, expected, high; each number >= 0 && <= 100000; low <= expected <= high)
+//   - lastUpdated: string (10..20, YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ)
+//   - updatedBy: string (equals request.auth.uid)
+//   - updatedAt: timestamp (equals request.time)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------------------------------------------------------
+    // Core Auth & Role Helpers
+    // ---------------------------------------------------------------
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function hasUserDoc(uid) {
+      return exists(userPath(uid));
+    }
+
+    function userRole(uid) {
+      return get(userPath(uid)).data.role;
+    }
+
+    function isFarmer() {
+      return isAuthenticated() &&
+        hasUserDoc(request.auth.uid) &&
+        userRole(request.auth.uid) == 'farmer';
+    }
+
+    function isOfficer() {
+      return isAuthenticated() &&
+        hasUserDoc(request.auth.uid) &&
+        userRole(request.auth.uid) == 'officer';
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        hasUserDoc(request.auth.uid) &&
+        userRole(request.auth.uid) == 'admin';
+    }
+
+    // Checks that the caller is an officer AND the target farmer doc exists,
+    // has role 'farmer', and explicitly names the caller as assignedOfficerId.
+    function isAssignedOfficerForFarmer(farmerId) {
+      return isOfficer() &&
+        farmerId is string &&
+        farmerId.size() >= 1 &&
+        farmerId.size() <= 128 &&
+        hasUserDoc(farmerId) &&
+        get(userPath(farmerId)).data.role == 'farmer' &&
+        get(userPath(farmerId)).data.assignedOfficerId == request.auth.uid;
+    }
+
+    // ---------------------------------------------------------------
+    // Common Validation Helpers
+    // ---------------------------------------------------------------
+
+    function hasExactKeys(mapData, keys) {
+      return mapData is map &&
+        mapData.keys().hasAll(keys) &&
+        mapData.keys().hasOnly(keys);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 3 &&
+        email.size() <= 254 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validates YYYY-MM-DD (10 chars) or YYYY-MM-DDTHH:MM:SS[Z] (up to 20 chars).
+    // Note: regex validates format only, not calendar edge cases like Feb 30.
+    // Logical timestamps are enforced separately via the timestamp type (updatedAt).
+    function isValidMarketDateString(dateStr) {
+      return dateStr is string &&
+        dateStr.size() >= 10 &&
+        dateStr.size() <= 20 &&
+        dateStr.matches("^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])(T\\d{2}:\\d{2}:\\d{2}Z?)?$");
+    }
+
+    // ---------------------------------------------------------------
+    // Domain Validators (used in BOTH create and update rules)
+    // ---------------------------------------------------------------
+
+    function isValidUser(data, uid) {
+      let requiredKeys = [
+        'uid',
+        'name',
+        'email',
+        'role',
+        'assignedOfficerId',
+        'createdAt',
+        'updatedAt'
+      ];
+      let allowedKeys = [
+        'uid',
+        'name',
+        'email',
+        'role',
+        'assignedOfficerId',
+        'createdAt',
+        'updatedAt',
+        'lastLoginAt'
+      ];
+      return data is map &&
+        data.keys().hasAll(requiredKeys) &&
+        data.keys().hasOnly(allowedKeys) &&
+        data.uid is string &&
+        data.uid.size() >= 1 &&
+        data.uid.size() <= 128 &&
+        data.uid == uid &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 100 &&
+        isValidEmail(data.email) &&
+        data.role is string &&
+        data.role in ['farmer', 'officer', 'admin'] &&
+        (
+          data.assignedOfficerId == null ||
+          (
+            data.assignedOfficerId is string &&
+            data.assignedOfficerId.size() >= 1 &&
+            data.assignedOfficerId.size() <= 128
+          )
+        ) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        (!('lastLoginAt' in data) || data.lastLoginAt is timestamp);
+    }
+
+    // Ensures a newly assigned officer ID is null or references an existing
+    // user document with role 'officer' (and never self-assigns).
+    function isValidAssignedOfficer(officerId, targetUid) {
+      return officerId == null || (
+        officerId is string &&
+        officerId.size() >= 1 &&
+        officerId.size() <= 128 &&
+        officerId != targetUid &&
+        hasUserDoc(officerId) &&
+        userRole(officerId) == 'officer'
+      );
+    }
+
+    function isValidForecastInputs(inputs) {
+      let allowedKeys = [
+        'quantity',
+        'storageType',
+        'storageCost',
+        'spoilage',
+        'transport1',
+        'transport2'
+      ];
+      return hasExactKeys(inputs, allowedKeys) &&
+        inputs.quantity is number && inputs.quantity > 0 && inputs.quantity <= 1000000 &&
+        inputs.storageType is string && inputs.storageType in ['open', 'ventilated', 'cold'] &&
+        inputs.storageCost is number && inputs.storageCost >= 0 && inputs.storageCost <= 100000 &&
+        inputs.spoilage is number && inputs.spoilage >= 0 && inputs.spoilage <= 100 &&
+        inputs.transport1 is number && inputs.transport1 >= 0 && inputs.transport1 <= 100000 &&
+        inputs.transport2 is number && inputs.transport2 >= 0 && inputs.transport2 <= 100000;
+    }
+
+    function isValidForecastResult(result) {
+      let allowedKeys = [
+        'bestAction',
+        'bestMarketId',
+        'bestMarketName',
+        'moneyInHand',
+        'riskLevel',
+        'reason',
+        'sellableQty',
+        'totalStorageCost',
+        'dataSource'
+      ];
+      return hasExactKeys(result, allowedKeys) &&
+        result.bestAction is string && result.bestAction in ['today', 'wait'] &&
+        result.bestMarketId is string && result.bestMarketId.size() >= 1 && result.bestMarketId.size() <= 64 &&
+        result.bestMarketName is string && result.bestMarketName.size() >= 1 && result.bestMarketName.size() <= 120 &&
+        // Dual bounds prevent NaN/Infinity while allowing negative net outcomes in high-cost/spoilage cases.
+        result.moneyInHand is number && result.moneyInHand >= -1000000000000 && result.moneyInHand <= 1000000000000 &&
+        result.riskLevel is string && result.riskLevel in ['green', 'yellow', 'red'] &&
+        result.reason is string && result.reason.size() <= 1000 &&
+        result.sellableQty is number && result.sellableQty >= 0 && result.sellableQty <= 1000000 &&
+        result.totalStorageCost is number && result.totalStorageCost >= 0 && result.totalStorageCost <= 700000000000 &&
+        result.dataSource is string && result.dataSource in ['sample', 'live'];
+    }
+
+    function isValidForecast(data) {
+      let allowedKeys = [
+        'farmerId',
+        'farmerName',
+        'inputs',
+        'result',
+        'verified',
+        'verificationNote',
+        'verifiedBy',
+        'verifiedAt',
+        'createdAt'
+      ];
+      return hasExactKeys(data, allowedKeys) &&
+        data.farmerId is string && data.farmerId.size() >= 1 && data.farmerId.size() <= 128 &&
+        data.farmerName is string && data.farmerName.size() >= 1 && data.farmerName.size() <= 100 &&
+        isValidForecastInputs(data.inputs) &&
+        isValidForecastResult(data.result) &&
+        data.verified is bool &&
+        data.verificationNote is string && data.verificationNote.size() <= 500 &&
+        (
+          data.verifiedBy == null ||
+          (data.verifiedBy is string && data.verifiedBy.size() >= 1 && data.verifiedBy.size() <= 128)
+        ) &&
+        (data.verifiedAt == null || data.verifiedAt is timestamp) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidHistoryPrice(list, idx) {
+      return list.size() <= idx || (
+        list[idx] is number &&
+        list[idx] >= 0 &&
+        list[idx] <= 100000
+      );
+    }
+
+    function isValidHistoryChunk5(list, start) {
+      return isValidHistoryPrice(list, start) &&
+        isValidHistoryPrice(list, start + 1) &&
+        isValidHistoryPrice(list, start + 2) &&
+        isValidHistoryPrice(list, start + 3) &&
+        isValidHistoryPrice(list, start + 4);
+    }
+
+    function isValidHistory(history) {
+      return history is list &&
+        history.size() >= 1 &&
+        history.size() <= 30 &&
+        isValidHistoryChunk5(history, 0) &&
+        isValidHistoryChunk5(history, 5) &&
+        isValidHistoryChunk5(history, 10) &&
+        isValidHistoryChunk5(history, 15) &&
+        isValidHistoryChunk5(history, 20) &&
+        isValidHistoryChunk5(history, 25);
+    }
+
+    function isValidMarketForecast7d(f) {
+      let allowedKeys = ['low', 'expected', 'high'];
+      return hasExactKeys(f, allowedKeys) &&
+        f.low is number && f.low >= 0 && f.low <= 100000 &&
+        f.expected is number && f.expected >= 0 && f.expected <= 100000 &&
+        f.high is number && f.high >= 0 && f.high <= 100000 &&
+        f.low <= f.expected &&
+        f.expected <= f.high;
+    }
+
+    function isValidMarket(data, marketId) {
+      let allowedKeys = [
+        'id',
+        'nameEn',
+        'nameTa',
+        'color',
+        'todayPrice',
+        'history',
+        'forecast7d',
+        'lastUpdated',
+        'updatedBy',
+        'updatedAt'
+      ];
+      return hasExactKeys(data, allowedKeys) &&
+        data.id is string && data.id == marketId &&
+        data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 100 &&
+        data.nameTa is string && data.nameTa.size() >= 1 && data.nameTa.size() <= 100 &&
+        data.color is string && data.color.size() >= 1 && data.color.size() <= 30 &&
+        data.todayPrice is number && data.todayPrice > 0 && data.todayPrice <= 100000 &&
+        isValidHistory(data.history) &&
+        (data.forecast7d == null || isValidMarketForecast7d(data.forecast7d)) &&
+        isValidMarketDateString(data.lastUpdated) &&
+        data.updatedBy is string && data.updatedBy == request.auth.uid &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    // ---------------------------------------------------------------
+    // Collection: users/{uid}
+    // ---------------------------------------------------------------
+    match /users/{uid} {
+      // Read: own profile (checked first to avoid extra get() on missing profile),
+      // assigned officer for farmers (queries must filter both role == 'farmer'
+      // and assignedOfficerId == auth.uid), or admin.
+      allow read: if isAuthenticated() && (
+        request.auth.uid == uid ||
+        (
+          isOfficer() &&
+          resource.data.role == 'farmer' &&
+          resource.data.assignedOfficerId == request.auth.uid
+        ) ||
+        isAdmin()
+      );
+
+      // Create: public self sign-up creates ONLY a 'farmer' profile with
+      // unassigned officer, verified Auth-token email, and server timestamps.
+      // First admin is provisioned manually in Firebase Console (bypasses rules).
+      allow create: if isAuthenticated() &&
+        request.auth.uid == uid &&
+        isValidUser(request.resource.data, uid) &&
+        request.resource.data.role == 'farmer' &&
+        request.resource.data.assignedOfficerId == null &&
+        'email' in request.auth.token &&
+        request.auth.token.email is string &&
+        request.resource.data.email == request.auth.token.email &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time &&
+        ('lastLoginAt' in request.resource.data) &&
+        request.resource.data.lastLoginAt == request.time;
+
+      // Update:
+      //  1. Self-update (including admin updating own profile): may ONLY
+      //     change 'name', 'updatedAt', and 'lastLoginAt' (which must equal
+      //     request.time when modified). Prevents self-role escalation.
+      //  2. Admin updating another user: may ONLY change 'name', 'role',
+      //     'assignedOfficerId', and 'updatedAt'. Newly assigned officers must
+      //     exist and hold role 'officer'. 'uid', 'email', 'createdAt', and
+      //     'lastLoginAt' are immutable for other users.
+      allow update: if isAuthenticated() &&
+        isValidUser(request.resource.data, uid) &&
+        request.resource.data.updatedAt == request.time &&
+        (
+          (
+            request.auth.uid == uid &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'name',
+              'updatedAt',
+              'lastLoginAt'
+            ]) &&
+            (
+              !('lastLoginAt' in request.resource.data.diff(resource.data).affectedKeys()) ||
+              request.resource.data.lastLoginAt == request.time
+            )
+          ) ||
+          (
+            isAdmin() &&
+            request.auth.uid != uid &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'name',
+              'role',
+              'assignedOfficerId',
+              'updatedAt'
+            ]) &&
+            (
+              !('assignedOfficerId' in request.resource.data.diff(resource.data).affectedKeys()) ||
+              isValidAssignedOfficer(request.resource.data.assignedOfficerId, uid)
+            )
+          )
+        );
+
+      // Delete: admin may delete other users only (cannot delete self).
+      allow delete: if isAdmin() && request.auth.uid != uid;
+    }
+
+    // ---------------------------------------------------------------
+    // Collection: forecasts/{forecastId}
+    // ---------------------------------------------------------------
+    match /forecasts/{forecastId} {
+      // Read: owning farmer, assigned officer for that farmer, or admin.
+      allow read: if isAuthenticated() && (
+        resource.data.farmerId == request.auth.uid ||
+        isAssignedOfficerForFarmer(resource.data.farmerId) ||
+        isAdmin()
+      );
+
+      // Create: farmers only, bound to own UID, strictly unverified initial state.
+      allow create: if isFarmer() &&
+        isValidForecast(request.resource.data) &&
+        request.resource.data.farmerId == request.auth.uid &&
+        request.resource.data.verified == false &&
+        request.resource.data.verificationNote == '' &&
+        request.resource.data.verifiedBy == null &&
+        request.resource.data.verifiedAt == null &&
+        request.resource.data.createdAt == request.time;
+
+      // Update: assigned field officer ONLY. May update any subset of
+      // ['verified', 'verificationNote', 'verifiedBy', 'verifiedAt', 'inputs']
+      // and must stamp verifiedBy == caller UID and verifiedAt == request.time.
+      // Immutable: farmerId, farmerName, result, createdAt.
+      allow update: if isAssignedOfficerForFarmer(resource.data.farmerId) &&
+        isValidForecast(request.resource.data) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'verified',
+          'verificationNote',
+          'verifiedBy',
+          'verifiedAt',
+          'inputs'
+        ]) &&
+        request.resource.data.verifiedBy == request.auth.uid &&
+        request.resource.data.verifiedAt == request.time;
+
+      // Delete: owning farmer only.
+      allow delete: if isFarmer() && resource.data.farmerId == request.auth.uid;
+    }
+
+    // ---------------------------------------------------------------
+    // Collection: markets/{marketId}
+    // ---------------------------------------------------------------
+    match /markets/{marketId} {
+      // Read: any signed-in user; restricted to 'market1' and 'market2'.
+      // Note: client list queries must constrain documentId() in ['market1', 'market2']
+      // (or fetch each doc individually via getDoc).
+      allow read: if isAuthenticated() && marketId in ['market1', 'market2'];
+
+      // Create / Update: officer or admin only, restricted to 'market1' and 'market2'.
+      allow create, update: if (isOfficer() || isAdmin()) &&
+        marketId in ['market1', 'market2'] &&
+        isValidMarket(request.resource.data, marketId);
+
+      // Delete: disabled.
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------------
+    // Default Deny Everything Else
+    // ---------------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

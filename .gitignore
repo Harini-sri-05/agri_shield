@@ -1,0 +1,15 @@
+# Environment & secrets (never commit API keys)
+.env
+backend/.env
+.env.local
+.env.*.local
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Vercel local metadata
+.vercel/
