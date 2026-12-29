@@ -1,0 +1,125 @@
+{
+  "isSample": true,
+  "markets": [
+    {
+      "id": "oddanchatram",
+      "name": "Oddanchatram Vegetable Market",
+      "nameTa": "ஒட்டன்சத்திரம் காய்கறி சந்தை",
+      "district": "Dindigul",
+      "districtTa": "திண்டுக்கல்",
+      "latitude": 10.4833,
+      "longitude": 77.7500,
+      "price": 2250,
+      "previousPrice": 2180,
+      "updatedDate": "2026-12-28"
+    },
+    {
+      "id": "koyambedu",
+      "name": "Koyambedu Wholesale Market",
+      "nameTa": "கோயம்பேடு மொத்த சந்தை",
+      "district": "Chennai",
+      "districtTa": "சென்னை",
+      "latitude": 13.0694,
+      "longitude": 80.1948,
+      "price": 2430,
+      "previousPrice": 2470,
+      "updatedDate": "2026-12-28"
+    },
+    {
+      "id": "dindigul",
+      "name": "Dindigul Gandhi Market",
+      "nameTa": "திண்டுக்கல் காந்தி சந்தை",
+      "district": "Dindigul",
+      "districtTa": "திண்டுக்கல்",
+      "latitude": 10.3624,
+      "longitude": 77.9695,
+      "price": 2210,
+      "previousPrice": 2190,
+      "updatedDate": "2026-12-28"
+    },
+    {
+      "id": "madurai",
+      "name": "Madurai Mattuthavani Market",
+      "nameTa": "மதுரை மாட்டுத்தாவணி சந்தை",
+      "district": "Madurai",
+      "districtTa": "மதுரை",
+      "latitude": 9.9462,
+      "longitude": 78.1586,
+      "price": 2290,
+      "previousPrice": 2240,
+      "updatedDate": "2026-12-28"
+    },
+    {
+      "id": "trichy",
+      "name": "Trichy Gandhi Market",
+      "nameTa": "திருச்சி காந்தி சந்தை",
+      "district": "Tiruchirappalli",
+      "districtTa": "திருச்சிராப்பள்ளி",
+      "latitude": 10.8180,
+      "longitude": 78.6980,
+      "price": 2320,
+      "previousPrice": 2320,
+      "updatedDate": "2026-12-28"
+    },
+    {
+      "id": "coimbatore",
+      "name": "Coimbatore MGR Wholesale Market",
+      "nameTa": "கோயம்புத்தூர் எம்.ஜி.ஆர் மொத்த சந்தை",
+      "district": "Coimbatore",
+      "districtTa": "கோயம்புத்தூர்",
+      "latitude": 11.0168,
+      "longitude": 76.9558,
+      "price": 2380,
+      "previousPrice": 2310,
+      "updatedDate": "2026-12-28"
+    },
+    {
+      "id": "pollachi",
+      "name": "Pollachi Gandhi Market",
+      "nameTa": "பொள்ளாச்சி காந்தி சந்தை",
+      "district": "Coimbatore",
+      "districtTa": "கோயம்புத்தூர்",
+      "latitude": 10.6583,
+      "longitude": 77.0082,
+      "price": 2260,
+      "previousPrice": 2300,
+      "updatedDate": "2026-12-28"
+    },
+    {
+      "id": "salem",
+      "name": "Salem Uzhavar Sandhai",
+      "nameTa": "சேலம் உழவர் சந்தை",
+      "district": "Salem",
+      "districtTa": "சேலம்",
+      "latitude": 11.6643,
+      "longitude": 78.1460,
+      "price": 2240,
+      "previousPrice": 2200,
+      "updatedDate": "2026-12-28"
+    },
+    {
+      "id": "erode",
+      "name": "Erode Nethaji Daily Market",
+      "nameTa": "ஈரோடு நேதாஜி தினசரி சந்தை",
+      "district": "Erode",
+      "districtTa": "ஈரோடு",
+      "latitude": 11.3410,
+      "longitude": 77.7172,
+      "price": 2275,
+      "previousPrice": 2295,
+      "updatedDate": "2026-12-28"
+    },
+    {
+      "id": "tirunelveli",
+      "name": "Tirunelveli Nainarkulam Market",
+      "nameTa": "திருநெல்வேலி நயினார்குளம் சந்தை",
+      "district": "Tirunelveli",
+      "districtTa": "திருநெல்வேலி",
+      "latitude": 8.7289,
+      "longitude": 77.6948,
+      "price": 2350,
+      "previousPrice": 2280,
+      "updatedDate": "2026-12-28"
+    }
+  ]
+}

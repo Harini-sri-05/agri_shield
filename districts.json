@@ -1,0 +1,729 @@
+{
+  "isSample": true,
+  "historyLabels": ["D-21", "D-18", "D-15", "D-12", "D-9", "D-6", "D-3", "TODAY"],
+  "districts": {
+    "virudhunagar": {
+      "nameEn": "Virudhunagar",
+      "nameTa": "விருதுநகர்",
+      "updatedDate": "2026-12-28",
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Virudhunagar Main Market",
+          "nameTa": "விருதுநகர் பிரதான சந்தை",
+          "shortEn": "Virudhunagar",
+          "shortTa": "விருதுநகர்",
+          "color": "#1f6b43",
+          "transportPerQtl": 45,
+          "todayPrice": 2210,
+          "history": [1960, 2000, 2030, 2080, 2090, 2140, 2180, 2210],
+          "forecast7d": { "low": 2040, "expected": 2440, "high": 2680 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Madurai Mattuthavani Market",
+          "nameTa": "மதுரை மாட்டுத்தாவணி சந்தை",
+          "shortEn": "Mattuthavani",
+          "shortTa": "மாட்டுத்தாவணி",
+          "color": "#b45309",
+          "transportPerQtl": 95,
+          "todayPrice": 2360,
+          "history": [2100, 2130, 2170, 2210, 2240, 2290, 2330, 2360],
+          "forecast7d": { "low": 2150, "expected": 2680, "high": 2940 }
+        }
+      ],
+      "crops": {
+        "onion": [
+          {
+            "id": "market1",
+            "nameEn": "Virudhunagar Main Market",
+            "nameTa": "விருதுநகர் பிரதான சந்தை",
+            "shortEn": "Virudhunagar",
+            "shortTa": "விருதுநகர்",
+            "color": "#1f6b43",
+            "transportPerQtl": 45,
+            "todayPrice": 2210,
+            "history": [1960, 2000, 2030, 2080, 2090, 2140, 2180, 2210],
+            "forecast7d": { "low": 2040, "expected": 2440, "high": 2680 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Madurai Mattuthavani Market",
+            "nameTa": "மதுரை மாட்டுத்தாவணி சந்தை",
+            "shortEn": "Mattuthavani",
+            "shortTa": "மாட்டுத்தாவணி",
+            "color": "#b45309",
+            "transportPerQtl": 95,
+            "todayPrice": 2360,
+            "history": [2100, 2130, 2170, 2210, 2240, 2290, 2330, 2360],
+            "forecast7d": { "low": 2150, "expected": 2680, "high": 2940 }
+          }
+        ],
+        "tomato": [
+          {
+            "id": "market1",
+            "nameEn": "Virudhunagar Daily Market",
+            "nameTa": "விருதுநகர் தினசரி சந்தை",
+            "shortEn": "Virudhunagar",
+            "shortTa": "விருதுநகர்",
+            "color": "#1f6b43",
+            "transportPerQtl": 40,
+            "todayPrice": 1760,
+            "history": [1510, 1560, 1590, 1620, 1670, 1700, 1730, 1760],
+            "forecast7d": { "low": 1520, "expected": 1960, "high": 2190 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Sivakasi Vegetable Market",
+            "nameTa": "சிவகாசி காய்கறி சந்தை",
+            "shortEn": "Sivakasi",
+            "shortTa": "சிவகாசி",
+            "color": "#b45309",
+            "transportPerQtl": 65,
+            "todayPrice": 1890,
+            "history": [1630, 1670, 1710, 1740, 1780, 1820, 1860, 1890],
+            "forecast7d": { "low": 1650, "expected": 2100, "high": 2340 }
+          }
+        ],
+        "potato": [
+          {
+            "id": "market1",
+            "nameEn": "Virudhunagar Main Market",
+            "nameTa": "விருதுநகர் பிரதான சந்தை",
+            "shortEn": "Virudhunagar",
+            "shortTa": "விருதுநகர்",
+            "color": "#1f6b43",
+            "transportPerQtl": 50,
+            "todayPrice": 2520,
+            "history": [2310, 2340, 2370, 2400, 2430, 2460, 2490, 2520],
+            "forecast7d": { "low": 2640, "expected": 2820, "high": 2980 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Rajapalayam Mandi",
+            "nameTa": "ராஜபாளையம் மண்டி",
+            "shortEn": "Rajapalayam",
+            "shortTa": "ராஜபாளையம்",
+            "color": "#b45309",
+            "transportPerQtl": 80,
+            "todayPrice": 2640,
+            "history": [2410, 2440, 2470, 2510, 2540, 2570, 2610, 2640],
+            "forecast7d": { "low": 2760, "expected": 2960, "high": 3120 }
+          }
+        ],
+        "brinjal": [
+          {
+            "id": "market1",
+            "nameEn": "Virudhunagar Uzhavar Sandhai",
+            "nameTa": "விருதுநகர் உழவர் சந்தை",
+            "shortEn": "Virudhunagar",
+            "shortTa": "விருதுநகர்",
+            "color": "#1f6b43",
+            "transportPerQtl": 35,
+            "todayPrice": 1590,
+            "history": [1440, 1460, 1490, 1500, 1520, 1550, 1570, 1590],
+            "forecast7d": { "low": 1410, "expected": 1730, "high": 1910 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Aruppukkottai Market",
+            "nameTa": "அருப்புக்கோட்டை சந்தை",
+            "shortEn": "Aruppukkottai",
+            "shortTa": "அருப்புக்கோட்டை",
+            "color": "#b45309",
+            "transportPerQtl": 60,
+            "todayPrice": 1680,
+            "history": [1510, 1540, 1570, 1590, 1620, 1640, 1660, 1680],
+            "forecast7d": { "low": 1490, "expected": 1840, "high": 2030 }
+          }
+        ],
+        "carrot": [
+          {
+            "id": "market1",
+            "nameEn": "Virudhunagar Main Market",
+            "nameTa": "விருதுநகர் பிரதான சந்தை",
+            "shortEn": "Virudhunagar",
+            "shortTa": "விருதுநகர்",
+            "color": "#1f6b43",
+            "transportPerQtl": 60,
+            "todayPrice": 3210,
+            "history": [2940, 2980, 3020, 3060, 3100, 3140, 3180, 3210],
+            "forecast7d": { "low": 3340, "expected": 3560, "high": 3760 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Madurai Mattuthavani Market",
+            "nameTa": "மதுரை மாட்டுத்தாவணி சந்தை",
+            "shortEn": "Mattuthavani",
+            "shortTa": "மாட்டுத்தாவணி",
+            "color": "#b45309",
+            "transportPerQtl": 100,
+            "todayPrice": 3390,
+            "history": [3080, 3120, 3170, 3210, 3260, 3300, 3350, 3390],
+            "forecast7d": { "low": 3510, "expected": 3750, "high": 3980 }
+          }
+        ],
+        "pearl_millet": [
+          {
+            "id": "market1",
+            "nameEn": "Virudhunagar Grain Market",
+            "nameTa": "விருதுநகர் தானிய சந்தை",
+            "shortEn": "Virudhunagar",
+            "shortTa": "விருதுநகர்",
+            "color": "#1f6b43",
+            "transportPerQtl": 40,
+            "todayPrice": 2840,
+            "history": [2690, 2710, 2730, 2760, 2780, 2800, 2820, 2840],
+            "forecast7d": { "low": 2780, "expected": 3020, "high": 3180 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Aruppukkottai Regulated Market",
+            "nameTa": "அருப்புக்கோட்டை விற்பனைக் கூடம்",
+            "shortEn": "Aruppukkottai",
+            "shortTa": "அருப்புக்கோட்டை",
+            "color": "#b45309",
+            "transportPerQtl": 65,
+            "todayPrice": 2910,
+            "history": [2750, 2780, 2800, 2820, 2840, 2870, 2890, 2910],
+            "forecast7d": { "low": 2840, "expected": 3090, "high": 3260 }
+          }
+        ],
+        "foxtail_millet": [
+          {
+            "id": "market1",
+            "nameEn": "Virudhunagar Millet Mandi",
+            "nameTa": "விருதுநகர் சிறுதானிய மண்டி",
+            "shortEn": "Virudhunagar",
+            "shortTa": "விருதுநகர்",
+            "color": "#1f6b43",
+            "transportPerQtl": 45,
+            "todayPrice": 3920,
+            "history": [3710, 3740, 3770, 3800, 3830, 3860, 3890, 3920],
+            "forecast7d": { "low": 3850, "expected": 4180, "high": 4390 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Rajapalayam Regulated Market",
+            "nameTa": "ராஜபாளையம் விற்பனைக் கூடம்",
+            "shortEn": "Rajapalayam",
+            "shortTa": "ராஜபாளையம்",
+            "color": "#b45309",
+            "transportPerQtl": 75,
+            "todayPrice": 4010,
+            "history": [3790, 3820, 3850, 3880, 3910, 3950, 3980, 4010],
+            "forecast7d": { "low": 3940, "expected": 4280, "high": 4500 }
+          }
+        ],
+        "maize": [
+          {
+            "id": "market1",
+            "nameEn": "Virudhunagar Maize Mandi",
+            "nameTa": "விருதுநகர் மக்காச்சோள மண்டி",
+            "shortEn": "Virudhunagar",
+            "shortTa": "விருதுநகர்",
+            "color": "#1f6b43",
+            "transportPerQtl": 40,
+            "todayPrice": 2180,
+            "history": [2040, 2060, 2080, 2100, 2120, 2140, 2160, 2180],
+            "forecast7d": { "low": 2120, "expected": 2340, "high": 2480 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Sivakasi Regulated Market",
+            "nameTa": "சிவகாசி விற்பனைக் கூடம்",
+            "shortEn": "Sivakasi",
+            "shortTa": "சிவகாசி",
+            "color": "#b45309",
+            "transportPerQtl": 65,
+            "todayPrice": 2230,
+            "history": [2080, 2100, 2120, 2140, 2170, 2190, 2210, 2230],
+            "forecast7d": { "low": 2160, "expected": 2390, "high": 2540 }
+          }
+        ]
+      }
+    },
+    "madurai": {
+      "nameEn": "Madurai",
+      "nameTa": "மதுரை",
+      "updatedDate": "2026-12-28",
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Madurai Mattuthavani Market",
+          "nameTa": "மதுரை மாட்டுத்தாவணி சந்தை",
+          "shortEn": "Mattuthavani",
+          "shortTa": "மாட்டுத்தாவணி",
+          "color": "#1f6b43",
+          "transportPerQtl": 40,
+          "todayPrice": 2290,
+          "history": [2020, 2060, 2100, 2140, 2170, 2210, 2250, 2290],
+          "forecast7d": { "low": 2120, "expected": 2560, "high": 2810 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Oddanchatram Vegetable Market",
+          "nameTa": "ஒட்டன்சத்திரம் காய்கறி சந்தை",
+          "shortEn": "Oddanchatram",
+          "shortTa": "ஒட்டன்சத்திரம்",
+          "color": "#b45309",
+          "transportPerQtl": 105,
+          "todayPrice": 2410,
+          "history": [2130, 2180, 2220, 2250, 2290, 2340, 2370, 2410],
+          "forecast7d": { "low": 2190, "expected": 2740, "high": 3020 }
+        }
+      ],
+      "crops": {
+        "onion": [
+          {
+            "id": "market1",
+            "nameEn": "Madurai Mattuthavani Market",
+            "nameTa": "மதுரை மாட்டுத்தாவணி சந்தை",
+            "shortEn": "Mattuthavani",
+            "shortTa": "மாட்டுத்தாவணி",
+            "color": "#1f6b43",
+            "transportPerQtl": 40,
+            "todayPrice": 2290,
+            "history": [2020, 2060, 2100, 2140, 2170, 2210, 2250, 2290],
+            "forecast7d": { "low": 2120, "expected": 2560, "high": 2810 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Oddanchatram Vegetable Market",
+            "nameTa": "ஒட்டன்சத்திரம் காய்கறி சந்தை",
+            "shortEn": "Oddanchatram",
+            "shortTa": "ஒட்டன்சத்திரம்",
+            "color": "#b45309",
+            "transportPerQtl": 105,
+            "todayPrice": 2410,
+            "history": [2130, 2180, 2220, 2250, 2290, 2340, 2370, 2410],
+            "forecast7d": { "low": 2190, "expected": 2740, "high": 3020 }
+          }
+        ],
+        "tomato": [
+          {
+            "id": "market1",
+            "nameEn": "Madurai Mattuthavani Market",
+            "nameTa": "மதுரை மாட்டுத்தாவணி சந்தை",
+            "shortEn": "Mattuthavani",
+            "shortTa": "மாட்டுத்தாவணி",
+            "color": "#1f6b43",
+            "transportPerQtl": 40,
+            "todayPrice": 1880,
+            "history": [1620, 1660, 1700, 1740, 1780, 1810, 1850, 1880],
+            "forecast7d": { "low": 1680, "expected": 2110, "high": 2360 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Oddanchatram Tomato Mandi",
+            "nameTa": "ஒட்டன்சத்திரம் தக்காளி மண்டி",
+            "shortEn": "Oddanchatram",
+            "shortTa": "ஒட்டன்சத்திரம்",
+            "color": "#b45309",
+            "transportPerQtl": 95,
+            "todayPrice": 1990,
+            "history": [1710, 1750, 1790, 1830, 1870, 1910, 1950, 1990],
+            "forecast7d": { "low": 1760, "expected": 2260, "high": 2510 }
+          }
+        ],
+        "potato": [
+          {
+            "id": "market1",
+            "nameEn": "Madurai Mattuthavani Market",
+            "nameTa": "மதுரை மாட்டுத்தாவணி சந்தை",
+            "shortEn": "Mattuthavani",
+            "shortTa": "மாட்டுத்தாவணி",
+            "color": "#1f6b43",
+            "transportPerQtl": 45,
+            "todayPrice": 2580,
+            "history": [2350, 2380, 2410, 2450, 2480, 2510, 2550, 2580],
+            "forecast7d": { "low": 2700, "expected": 2890, "high": 3060 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Dindigul Gandhi Market",
+            "nameTa": "திண்டுக்கல் காந்தி சந்தை",
+            "shortEn": "Dindigul",
+            "shortTa": "திண்டுக்கல்",
+            "color": "#b45309",
+            "transportPerQtl": 85,
+            "todayPrice": 2660,
+            "history": [2420, 2450, 2480, 2520, 2550, 2590, 2630, 2660],
+            "forecast7d": { "low": 2780, "expected": 2980, "high": 3150 }
+          }
+        ],
+        "brinjal": [
+          {
+            "id": "market1",
+            "nameEn": "Madurai Paravai Market",
+            "nameTa": "மதுரை பரவை சந்தை",
+            "shortEn": "Paravai",
+            "shortTa": "பரவை",
+            "color": "#1f6b43",
+            "transportPerQtl": 35,
+            "todayPrice": 1710,
+            "history": [1530, 1560, 1590, 1610, 1640, 1660, 1690, 1710],
+            "forecast7d": { "low": 1520, "expected": 1860, "high": 2080 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Dindigul Gandhi Market",
+            "nameTa": "திண்டுக்கல் காந்தி சந்தை",
+            "shortEn": "Dindigul",
+            "shortTa": "திண்டுக்கல்",
+            "color": "#b45309",
+            "transportPerQtl": 75,
+            "todayPrice": 1820,
+            "history": [1630, 1660, 1690, 1720, 1750, 1770, 1800, 1820],
+            "forecast7d": { "low": 1610, "expected": 1980, "high": 2190 }
+          }
+        ],
+        "carrot": [
+          {
+            "id": "market1",
+            "nameEn": "Madurai Mattuthavani Market",
+            "nameTa": "மதுரை மாட்டுத்தாவணி சந்தை",
+            "shortEn": "Mattuthavani",
+            "shortTa": "மாட்டுத்தாவணி",
+            "color": "#1f6b43",
+            "transportPerQtl": 50,
+            "todayPrice": 3290,
+            "history": [2980, 3030, 3070, 3120, 3160, 3200, 3250, 3290],
+            "forecast7d": { "low": 3430, "expected": 3650, "high": 3880 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Oddanchatram Vegetable Market",
+            "nameTa": "ஒட்டன்சத்திரம் காய்கறி சந்தை",
+            "shortEn": "Oddanchatram",
+            "shortTa": "ஒட்டன்சத்திரம்",
+            "color": "#b45309",
+            "transportPerQtl": 95,
+            "todayPrice": 3410,
+            "history": [3100, 3150, 3190, 3240, 3280, 3320, 3370, 3410],
+            "forecast7d": { "low": 3560, "expected": 3790, "high": 4010 }
+          }
+        ],
+        "pearl_millet": [
+          {
+            "id": "market1",
+            "nameEn": "Madurai Regulated Market",
+            "nameTa": "மதுரை ஒழுங்குமுறை விற்பனைக் கூடம்",
+            "shortEn": "Madurai",
+            "shortTa": "மதுரை",
+            "color": "#1f6b43",
+            "transportPerQtl": 40,
+            "todayPrice": 2960,
+            "history": [2790, 2820, 2840, 2870, 2890, 2910, 2940, 2960],
+            "forecast7d": { "low": 2890, "expected": 3160, "high": 3340 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Melur Grain Market",
+            "nameTa": "மேலூர் தானிய சந்தை",
+            "shortEn": "Melur",
+            "shortTa": "மேலூர்",
+            "color": "#b45309",
+            "transportPerQtl": 65,
+            "todayPrice": 2910,
+            "history": [2760, 2780, 2800, 2830, 2850, 2870, 2890, 2910],
+            "forecast7d": { "low": 2850, "expected": 3100, "high": 3270 }
+          }
+        ],
+        "foxtail_millet": [
+          {
+            "id": "market1",
+            "nameEn": "Madurai Millet Market",
+            "nameTa": "மதுரை சிறுதானிய சந்தை",
+            "shortEn": "Madurai",
+            "shortTa": "மதுரை",
+            "color": "#1f6b43",
+            "transportPerQtl": 45,
+            "todayPrice": 3980,
+            "history": [3760, 3790, 3820, 3860, 3890, 3920, 3950, 3980],
+            "forecast7d": { "low": 3910, "expected": 4240, "high": 4480 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Dindigul Regulated Market",
+            "nameTa": "திண்டுக்கல் விற்பனைக் கூடம்",
+            "shortEn": "Dindigul",
+            "shortTa": "திண்டுக்கல்",
+            "color": "#b45309",
+            "transportPerQtl": 80,
+            "todayPrice": 4090,
+            "history": [3850, 3880, 3920, 3950, 3990, 4020, 4060, 4090],
+            "forecast7d": { "low": 4010, "expected": 4360, "high": 4590 }
+          }
+        ],
+        "maize": [
+          {
+            "id": "market1",
+            "nameEn": "Madurai Regulated Market",
+            "nameTa": "மதுரை ஒழுங்குமுறை விற்பனைக் கூடம்",
+            "shortEn": "Madurai",
+            "shortTa": "மதுரை",
+            "color": "#1f6b43",
+            "transportPerQtl": 40,
+            "todayPrice": 2270,
+            "history": [2110, 2140, 2160, 2180, 2200, 2220, 2250, 2270],
+            "forecast7d": { "low": 2200, "expected": 2440, "high": 2590 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Usilampatti Maize Mandi",
+            "nameTa": "உசிலம்பட்டி மக்காச்சோள மண்டி",
+            "shortEn": "Usilampatti",
+            "shortTa": "உசிலம்பட்டி",
+            "color": "#b45309",
+            "transportPerQtl": 70,
+            "todayPrice": 2210,
+            "history": [2060, 2080, 2100, 2130, 2150, 2170, 2190, 2210],
+            "forecast7d": { "low": 2150, "expected": 2380, "high": 2520 }
+          }
+        ]
+      }
+    },
+    "chennai": {
+      "nameEn": "Chennai",
+      "nameTa": "சென்னை",
+      "updatedDate": "2026-12-28",
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Koyambedu Wholesale Market",
+          "nameTa": "கோயம்பேடு மொத்த சந்தை",
+          "shortEn": "Koyambedu",
+          "shortTa": "கோயம்பேடு",
+          "color": "#1f6b43",
+          "transportPerQtl": 50,
+          "todayPrice": 2430,
+          "history": [2160, 2200, 2250, 2280, 2310, 2350, 2390, 2430],
+          "forecast7d": { "low": 2180, "expected": 2810, "high": 3090 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Madhavaram Vegetable Market",
+          "nameTa": "மாதவரம் காய்கறி சந்தை",
+          "shortEn": "Madhavaram",
+          "shortTa": "மாதவரம்",
+          "color": "#b45309",
+          "transportPerQtl": 70,
+          "todayPrice": 2380,
+          "history": [2120, 2160, 2190, 2230, 2270, 2310, 2340, 2380],
+          "forecast7d": { "low": 2140, "expected": 2690, "high": 2950 }
+        }
+      ],
+      "crops": {
+        "onion": [
+          {
+            "id": "market1",
+            "nameEn": "Koyambedu Wholesale Market",
+            "nameTa": "கோயம்பேடு மொத்த சந்தை",
+            "shortEn": "Koyambedu",
+            "shortTa": "கோயம்பேடு",
+            "color": "#1f6b43",
+            "transportPerQtl": 50,
+            "todayPrice": 2430,
+            "history": [2160, 2200, 2250, 2280, 2310, 2350, 2390, 2430],
+            "forecast7d": { "low": 2180, "expected": 2810, "high": 3090 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Madhavaram Vegetable Market",
+            "nameTa": "மாதவரம் காய்கறி சந்தை",
+            "shortEn": "Madhavaram",
+            "shortTa": "மாதவரம்",
+            "color": "#b45309",
+            "transportPerQtl": 70,
+            "todayPrice": 2380,
+            "history": [2120, 2160, 2190, 2230, 2270, 2310, 2340, 2380],
+            "forecast7d": { "low": 2140, "expected": 2690, "high": 2950 }
+          }
+        ],
+        "tomato": [
+          {
+            "id": "market1",
+            "nameEn": "Koyambedu Wholesale Market",
+            "nameTa": "கோயம்பேடு மொத்த சந்தை",
+            "shortEn": "Koyambedu",
+            "shortTa": "கோயம்பேடு",
+            "color": "#1f6b43",
+            "transportPerQtl": 50,
+            "todayPrice": 2080,
+            "history": [1790, 1840, 1880, 1920, 1960, 2000, 2040, 2080],
+            "forecast7d": { "low": 1820, "expected": 2310, "high": 2580 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Thirumazhisai Market",
+            "nameTa": "திருமழிசை சந்தை",
+            "shortEn": "Thirumazhisai",
+            "shortTa": "திருமழிசை",
+            "color": "#b45309",
+            "transportPerQtl": 75,
+            "todayPrice": 2020,
+            "history": [1750, 1790, 1830, 1870, 1910, 1940, 1980, 2020],
+            "forecast7d": { "low": 1760, "expected": 2240, "high": 2490 }
+          }
+        ],
+        "potato": [
+          {
+            "id": "market1",
+            "nameEn": "Koyambedu Wholesale Market",
+            "nameTa": "கோயம்பேடு மொத்த சந்தை",
+            "shortEn": "Koyambedu",
+            "shortTa": "கோயம்பேடு",
+            "color": "#1f6b43",
+            "transportPerQtl": 55,
+            "todayPrice": 2720,
+            "history": [2480, 2510, 2550, 2580, 2610, 2650, 2680, 2720],
+            "forecast7d": { "low": 2840, "expected": 3040, "high": 3220 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Madhavaram Vegetable Market",
+            "nameTa": "மாதவரம் காய்கறி சந்தை",
+            "shortEn": "Madhavaram",
+            "shortTa": "மாதவரம்",
+            "color": "#b45309",
+            "transportPerQtl": 75,
+            "todayPrice": 2650,
+            "history": [2420, 2450, 2480, 2520, 2550, 2580, 2620, 2650],
+            "forecast7d": { "low": 2770, "expected": 2960, "high": 3140 }
+          }
+        ],
+        "brinjal": [
+          {
+            "id": "market1",
+            "nameEn": "Koyambedu Wholesale Market",
+            "nameTa": "கோயம்பேடு மொத்த சந்தை",
+            "shortEn": "Koyambedu",
+            "shortTa": "கோயம்பேடு",
+            "color": "#1f6b43",
+            "transportPerQtl": 50,
+            "todayPrice": 1920,
+            "history": [1710, 1740, 1770, 1800, 1830, 1860, 1890, 1920],
+            "forecast7d": { "low": 1690, "expected": 2090, "high": 2310 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Madhavaram Vegetable Market",
+            "nameTa": "மாதவரம் காய்கறி சந்தை",
+            "shortEn": "Madhavaram",
+            "shortTa": "மாதவரம்",
+            "color": "#b45309",
+            "transportPerQtl": 65,
+            "todayPrice": 1850,
+            "history": [1660, 1690, 1720, 1740, 1770, 1800, 1830, 1850],
+            "forecast7d": { "low": 1620, "expected": 2010, "high": 2220 }
+          }
+        ],
+        "carrot": [
+          {
+            "id": "market1",
+            "nameEn": "Koyambedu Wholesale Market",
+            "nameTa": "கோயம்பேடு மொத்த சந்தை",
+            "shortEn": "Koyambedu",
+            "shortTa": "கோயம்பேடு",
+            "color": "#1f6b43",
+            "transportPerQtl": 55,
+            "todayPrice": 3560,
+            "history": [3240, 3290, 3330, 3380, 3420, 3470, 3510, 3560],
+            "forecast7d": { "low": 3710, "expected": 3940, "high": 4180 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Thirumazhisai Market",
+            "nameTa": "திருமழிசை சந்தை",
+            "shortEn": "Thirumazhisai",
+            "shortTa": "திருமழிசை",
+            "color": "#b45309",
+            "transportPerQtl": 80,
+            "todayPrice": 3480,
+            "history": [3170, 3210, 3260, 3300, 3340, 3390, 3430, 3480],
+            "forecast7d": { "low": 3620, "expected": 3850, "high": 4080 }
+          }
+        ],
+        "pearl_millet": [
+          {
+            "id": "market1",
+            "nameEn": "Koyambedu Grain Market",
+            "nameTa": "கோயம்பேடு தானிய சந்தை",
+            "shortEn": "Koyambedu",
+            "shortTa": "கோயம்பேடு",
+            "color": "#1f6b43",
+            "transportPerQtl": 55,
+            "todayPrice": 3180,
+            "history": [2990, 3020, 3050, 3070, 3100, 3130, 3150, 3180],
+            "forecast7d": { "low": 3100, "expected": 3390, "high": 3580 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Madhavaram Wholesale Market",
+            "nameTa": "மாதவரம் மொத்த சந்தை",
+            "shortEn": "Madhavaram",
+            "shortTa": "மாதவரம்",
+            "color": "#b45309",
+            "transportPerQtl": 75,
+            "todayPrice": 3110,
+            "history": [2940, 2960, 2990, 3010, 3040, 3060, 3090, 3110],
+            "forecast7d": { "low": 3040, "expected": 3310, "high": 3490 }
+          }
+        ],
+        "foxtail_millet": [
+          {
+            "id": "market1",
+            "nameEn": "Koyambedu Grain Market",
+            "nameTa": "கோயம்பேடு தானிய சந்தை",
+            "shortEn": "Koyambedu",
+            "shortTa": "கோயம்பேடு",
+            "color": "#1f6b43",
+            "transportPerQtl": 55,
+            "todayPrice": 4190,
+            "history": [3950, 3980, 4020, 4060, 4090, 4120, 4160, 4190],
+            "forecast7d": { "low": 4110, "expected": 4490, "high": 4720 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Red Hills Grain Market",
+            "nameTa": "செங்குன்றம் தானிய சந்தை",
+            "shortEn": "Red Hills",
+            "shortTa": "செங்குன்றம்",
+            "color": "#b45309",
+            "transportPerQtl": 75,
+            "todayPrice": 4120,
+            "history": [3890, 3920, 3960, 3990, 4020, 4050, 4090, 4120],
+            "forecast7d": { "low": 4040, "expected": 4410, "high": 4630 }
+          }
+        ],
+        "maize": [
+          {
+            "id": "market1",
+            "nameEn": "Koyambedu Grain Market",
+            "nameTa": "கோயம்பேடு தானிய சந்தை",
+            "shortEn": "Koyambedu",
+            "shortTa": "கோயம்பேடு",
+            "color": "#1f6b43",
+            "transportPerQtl": 55,
+            "todayPrice": 2440,
+            "history": [2270, 2290, 2320, 2340, 2370, 2390, 2420, 2440],
+            "forecast7d": { "low": 2360, "expected": 2620, "high": 2780 }
+          },
+          {
+            "id": "market2",
+            "nameEn": "Red Hills Grain Market",
+            "nameTa": "செங்குன்றம் தானிய சந்தை",
+            "shortEn": "Red Hills",
+            "shortTa": "செங்குன்றம்",
+            "color": "#b45309",
+            "transportPerQtl": 75,
+            "todayPrice": 2380,
+            "history": [2220, 2240, 2270, 2290, 2310, 2340, 2360, 2380],
+            "forecast7d": { "low": 2310, "expected": 2560, "high": 2710 }
+          }
+        ]
+      }
+    }
+  }
+}

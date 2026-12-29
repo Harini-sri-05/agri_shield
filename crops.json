@@ -1,0 +1,485 @@
+{
+  "isSample": true,
+  "historyLabels": ["D-21", "D-18", "D-15", "D-12", "D-9", "D-6", "D-3", "TODAY"],
+  "categories": [
+    { "id": "vegetables", "nameEn": "Vegetables", "nameTa": "காய்கறிகள்" },
+    { "id": "fruits", "nameEn": "Fruits", "nameTa": "பழங்கள்" },
+    { "id": "millets", "nameEn": "Millets", "nameTa": "சிறுதானியங்கள்" },
+    { "id": "grains", "nameEn": "Grains", "nameTa": "தானியங்கள்" }
+  ],
+  "crops": [
+    {
+      "id": "onion",
+      "nameEn": "Onion",
+      "nameTa": "வெங்காயம்",
+      "category": "vegetables",
+      "image": "images/onion.jpg",
+      "icon": "🧅",
+      "forecastDays": 7,
+      "updatedDate": "2026-12-28",
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Open shed / floor", "nameTa": "திறந்த கொட்டகை / தரை", "costPerDay": 2, "spoilagePct": 12 },
+        { "id": "ventilated", "nameEn": "Ventilated store (chawl)", "nameTa": "காற்றோட்ட சேமிப்புக் கிடங்கு", "costPerDay": 8, "spoilagePct": 5 },
+        { "id": "cold", "nameEn": "Cold storage", "nameTa": "குளிர்பதனக் கிடங்கு", "costPerDay": 18, "spoilagePct": 2 }
+      ],
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Oddanchatram Vegetable Market",
+          "nameTa": "ஒட்டன்சத்திரம் காய்கறி சந்தை",
+          "shortEn": "Oddanchatram",
+          "shortTa": "ஒட்டன்சத்திரம்",
+          "color": "#1f6b43",
+          "transportPerQtl": 60,
+          "todayPrice": 2250,
+          "history": [1980, 2020, 2060, 2110, 2090, 2160, 2210, 2250],
+          "forecast7d": { "low": 2050, "expected": 2490, "high": 2740 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Koyambedu Wholesale Market",
+          "nameTa": "கோயம்பேடு மொத்த சந்தை",
+          "shortEn": "Koyambedu",
+          "shortTa": "கோயம்பேடு",
+          "color": "#b45309",
+          "transportPerQtl": 110,
+          "todayPrice": 2430,
+          "history": [2160, 2200, 2250, 2280, 2310, 2350, 2390, 2430],
+          "forecast7d": { "low": 2180, "expected": 2810, "high": 3090 }
+        }
+      ]
+    },
+    {
+      "id": "tomato",
+      "nameEn": "Tomato",
+      "nameTa": "தக்காளி",
+      "category": "vegetables",
+      "image": "images/tomato.jpg",
+      "icon": "🍅",
+      "forecastDays": 7,
+      "updatedDate": "2026-12-28",
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Plastic crates (shade)", "nameTa": "நிழல் கூடை சேமிப்பு", "costPerDay": 4, "spoilagePct": 18 },
+        { "id": "ventilated", "nameEn": "Cool ventilated room", "nameTa": "குளிர்ந்த காற்றோட்ட அறை", "costPerDay": 11, "spoilagePct": 10 },
+        { "id": "cold", "nameEn": "Cold room (12°C)", "nameTa": "குளிர்பதன அறை (12°C)", "costPerDay": 24, "spoilagePct": 4 }
+      ],
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Oddanchatram Tomato Mandi",
+          "nameTa": "ஒட்டன்சத்திரம் தக்காளி மண்டி",
+          "shortEn": "Oddanchatram",
+          "shortTa": "ஒட்டன்சத்திரம்",
+          "color": "#1f6b43",
+          "transportPerQtl": 55,
+          "todayPrice": 1820,
+          "history": [1550, 1610, 1640, 1700, 1720, 1760, 1790, 1820],
+          "forecast7d": { "low": 1600, "expected": 2040, "high": 2280 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Madurai Mattuthavani Market",
+          "nameTa": "மதுரை மாட்டுத்தாவணி சந்தை",
+          "shortEn": "Mattuthavani",
+          "shortTa": "மாட்டுத்தாவணி",
+          "color": "#b45309",
+          "transportPerQtl": 90,
+          "todayPrice": 1960,
+          "history": [1680, 1720, 1760, 1810, 1840, 1890, 1920, 1960],
+          "forecast7d": { "low": 1720, "expected": 2220, "high": 2460 }
+        }
+      ]
+    },
+    {
+      "id": "potato",
+      "nameEn": "Potato",
+      "nameTa": "உருளைக்கிழங்கு",
+      "category": "vegetables",
+      "image": "images/potato.jpg",
+      "icon": "🥔",
+      "forecastDays": 7,
+      "updatedDate": "2026-12-28",
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Gunny bags / shed", "nameTa": "சாக்கு மூட்டை / கொட்டகை", "costPerDay": 3, "spoilagePct": 6 },
+        { "id": "ventilated", "nameEn": "Ventilated store", "nameTa": "காற்றோட்ட கிடங்கு", "costPerDay": 6, "spoilagePct": 3 },
+        { "id": "cold", "nameEn": "Cold storage (4°C)", "nameTa": "குளிர்பதனக் கிடங்கு (4°C)", "costPerDay": 15, "spoilagePct": 1.5 }
+      ],
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Mettupalayam Potato Market",
+          "nameTa": "மேட்டுப்பாளையம் உருளை சந்தை",
+          "shortEn": "Mettupalayam",
+          "shortTa": "மேட்டுப்பாளையம்",
+          "color": "#1f6b43",
+          "transportPerQtl": 65,
+          "todayPrice": 2480,
+          "history": [2280, 2310, 2340, 2360, 2390, 2420, 2450, 2480],
+          "forecast7d": { "low": 2580, "expected": 2760, "high": 2920 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Koyambedu Wholesale Market",
+          "nameTa": "கோயம்பேடு மொத்த சந்தை",
+          "shortEn": "Koyambedu",
+          "shortTa": "கோயம்பேடு",
+          "color": "#b45309",
+          "transportPerQtl": 120,
+          "todayPrice": 2690,
+          "history": [2440, 2470, 2500, 2540, 2580, 2620, 2650, 2690],
+          "forecast7d": { "low": 2760, "expected": 2980, "high": 3180 }
+        }
+      ]
+    },
+    {
+      "id": "brinjal",
+      "nameEn": "Brinjal",
+      "nameTa": "கத்தரிக்காய்",
+      "category": "vegetables",
+      "image": "images/brinjal.jpg",
+      "icon": "🍆",
+      "forecastDays": 7,
+      "updatedDate": "2026-12-28",
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Basket / shade", "nameTa": "கூடை / நிழல்", "costPerDay": 3.5, "spoilagePct": 15 },
+        { "id": "ventilated", "nameEn": "Cool moist room", "nameTa": "குளிர் ஈர அறை", "costPerDay": 9, "spoilagePct": 8 },
+        { "id": "cold", "nameEn": "Cold storage (10°C)", "nameTa": "குளிர்பதனக் கிடங்கு (10°C)", "costPerDay": 19, "spoilagePct": 4 }
+      ],
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Dindigul Gandhi Market",
+          "nameTa": "திண்டுக்கல் காந்தி சந்தை",
+          "shortEn": "Dindigul",
+          "shortTa": "திண்டுக்கல்",
+          "color": "#1f6b43",
+          "transportPerQtl": 50,
+          "todayPrice": 1640,
+          "history": [1490, 1520, 1550, 1530, 1580, 1600, 1620, 1640],
+          "forecast7d": { "low": 1460, "expected": 1790, "high": 1980 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Madurai Mattuthavani Market",
+          "nameTa": "மதுரை மாட்டுத்தாவணி சந்தை",
+          "shortEn": "Mattuthavani",
+          "shortTa": "மாட்டுத்தாவணி",
+          "color": "#b45309",
+          "transportPerQtl": 85,
+          "todayPrice": 1780,
+          "history": [1590, 1620, 1650, 1680, 1710, 1730, 1760, 1780],
+          "forecast7d": { "low": 1560, "expected": 1920, "high": 2140 }
+        }
+      ]
+    },
+    {
+      "id": "carrot",
+      "nameEn": "Carrot",
+      "nameTa": "கேரட்",
+      "category": "vegetables",
+      "image": "images/carrot.jpg",
+      "icon": "🥕",
+      "forecastDays": 7,
+      "updatedDate": "2026-12-28",
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Shade / gunny sacks", "nameTa": "நிழல் / சாக்கு மூட்டை", "costPerDay": 4, "spoilagePct": 11 },
+        { "id": "ventilated", "nameEn": "Cool cellar / store", "nameTa": "குளிர்ந்த கிடங்கு", "costPerDay": 9.5, "spoilagePct": 5 },
+        { "id": "cold", "nameEn": "Cold storage (2°C)", "nameTa": "குளிர்பதனக் கிடங்கு (2°C)", "costPerDay": 17, "spoilagePct": 2 }
+      ],
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Ooty Hill Produce Market",
+          "nameTa": "ஊட்டி மலைக் காய்கறி சந்தை",
+          "shortEn": "Ooty",
+          "shortTa": "ஊட்டி",
+          "color": "#1f6b43",
+          "transportPerQtl": 70,
+          "todayPrice": 3120,
+          "history": [2840, 2880, 2910, 2950, 2980, 3020, 3070, 3120],
+          "forecast7d": { "low": 3240, "expected": 3460, "high": 3680 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Coimbatore MGR Wholesale Market",
+          "nameTa": "கோயம்புத்தூர் எம்.ஜி.ஆர் சந்தை",
+          "shortEn": "Coimbatore",
+          "shortTa": "கோயம்புத்தூர்",
+          "color": "#b45309",
+          "transportPerQtl": 115,
+          "todayPrice": 3340,
+          "history": [3020, 3070, 3110, 3150, 3190, 3240, 3290, 3340],
+          "forecast7d": { "low": 3450, "expected": 3690, "high": 3920 }
+        }
+      ]
+    },
+    {
+      "id": "banana",
+      "nameEn": "Banana",
+      "nameTa": "வாழைப்பழம்",
+      "category": "fruits",
+      "image": "images/banana.jpg",
+      "icon": "🍌",
+      "forecastDays": 4,
+      "updatedDate": "2026-12-28",
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Bunch shed (cool)", "nameTa": "குலை நிழல் கொட்டகை", "costPerDay": 5, "spoilagePct": 11 },
+        { "id": "ventilated", "nameEn": "Ripening chamber", "nameTa": "பழுக்க வைக்கும் அறை", "costPerDay": 14, "spoilagePct": 5 },
+        { "id": "cold", "nameEn": "Cold storage (13°C)", "nameTa": "குளிர்பதனக் கிடங்கு (13°C)", "costPerDay": 22, "spoilagePct": 2 }
+      ],
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Trichy Banana Mandi",
+          "nameTa": "திருச்சி வாழை மண்டி",
+          "shortEn": "Trichy",
+          "shortTa": "திருச்சி",
+          "color": "#1f6b43",
+          "transportPerQtl": 70,
+          "todayPrice": 2650,
+          "history": [2380, 2410, 2450, 2490, 2530, 2570, 2610, 2650],
+          "forecast7d": { "low": 2480, "expected": 2920, "high": 3180 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Koyambedu Fruit Market",
+          "nameTa": "கோயம்பேடு பழச் சந்தை",
+          "shortEn": "Koyambedu",
+          "shortTa": "கோயம்பேடு",
+          "color": "#b45309",
+          "transportPerQtl": 140,
+          "todayPrice": 2860,
+          "history": [2540, 2590, 2630, 2680, 2720, 2770, 2810, 2860],
+          "forecast7d": { "low": 2620, "expected": 3140, "high": 3400 }
+        }
+      ]
+    },
+    {
+      "id": "mango",
+      "nameEn": "Mango",
+      "nameTa": "மாம்பழம்",
+      "category": "fruits",
+      "image": "images/mango.jpg",
+      "icon": "🥭",
+      "forecastDays": 5,
+      "updatedDate": null,
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Straw / crate shade", "nameTa": "வைக்கோல் / கூடை நிழல்", "costPerDay": 5, "spoilagePct": 12 },
+        { "id": "cold", "nameEn": "Cold storage", "nameTa": "குளிர்பதனக் கிடங்கு", "costPerDay": 20, "spoilagePct": 4 }
+      ],
+      "markets": []
+    },
+    {
+      "id": "ragi",
+      "nameEn": "Ragi",
+      "nameTa": "கேழ்வரகு",
+      "category": "millets",
+      "image": "images/ragi.jpg",
+      "icon": "🌾",
+      "forecastDays": 14,
+      "updatedDate": "2026-12-28",
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Dry gunny bags", "nameTa": "உலர்ந்த சாக்கு மூட்டை", "costPerDay": 1.5, "spoilagePct": 1.5 },
+        { "id": "ventilated", "nameEn": "Dry warehouse (godown)", "nameTa": "உலர் சேமிப்புக் கிடங்கு", "costPerDay": 4, "spoilagePct": 0.5 }
+      ],
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Dharmapuri Regulated Market",
+          "nameTa": "தருமபுரி ஒழுங்குமுறை விற்பனைக் கூடம்",
+          "shortEn": "Dharmapuri",
+          "shortTa": "தருமபுரி",
+          "color": "#1f6b43",
+          "transportPerQtl": 50,
+          "todayPrice": 3420,
+          "history": [3260, 3290, 3310, 3340, 3360, 3380, 3400, 3420],
+          "forecast7d": { "low": 3340, "expected": 3620, "high": 3820 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Salem Grain Market",
+          "nameTa": "சேலம் தானிய சந்தை",
+          "shortEn": "Salem",
+          "shortTa": "சேலம்",
+          "color": "#b45309",
+          "transportPerQtl": 85,
+          "todayPrice": 3550,
+          "history": [3360, 3390, 3420, 3440, 3470, 3500, 3530, 3550],
+          "forecast7d": { "low": 3440, "expected": 3780, "high": 3990 }
+        }
+      ]
+    },
+    {
+      "id": "pearl_millet",
+      "nameEn": "Pearl Millet (Kambu)",
+      "nameTa": "கம்பு",
+      "category": "millets",
+      "image": "images/pearl_millet.jpg",
+      "icon": "🌾",
+      "forecastDays": 14,
+      "updatedDate": "2026-12-28",
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Dry gunny bags", "nameTa": "உலர்ந்த சாக்கு மூட்டை", "costPerDay": 1.6, "spoilagePct": 1.8 },
+        { "id": "ventilated", "nameEn": "Dry warehouse (godown)", "nameTa": "உலர் சேமிப்புக் கிடங்கு", "costPerDay": 3.8, "spoilagePct": 0.6 }
+      ],
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Virudhunagar Grain Market",
+          "nameTa": "விருதுநகர் தானிய சந்தை",
+          "shortEn": "Virudhunagar",
+          "shortTa": "விருதுநகர்",
+          "color": "#1f6b43",
+          "transportPerQtl": 45,
+          "todayPrice": 2840,
+          "history": [2690, 2710, 2730, 2760, 2780, 2800, 2820, 2840],
+          "forecast7d": { "low": 2780, "expected": 3020, "high": 3180 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Madurai Regulated Market",
+          "nameTa": "மதுரை ஒழுங்குமுறை விற்பனைக் கூடம்",
+          "shortEn": "Madurai",
+          "shortTa": "மதுரை",
+          "color": "#b45309",
+          "transportPerQtl": 85,
+          "todayPrice": 2960,
+          "history": [2790, 2820, 2840, 2870, 2890, 2910, 2940, 2960],
+          "forecast7d": { "low": 2890, "expected": 3160, "high": 3340 }
+        }
+      ]
+    },
+    {
+      "id": "foxtail_millet",
+      "nameEn": "Foxtail Millet (Thinai)",
+      "nameTa": "தினை",
+      "category": "millets",
+      "image": "images/foxtail_millet.jpg",
+      "icon": "🌾",
+      "forecastDays": 14,
+      "updatedDate": "2026-12-28",
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Airtight drum / dry bag", "nameTa": "காற்றுப் புகா கொள்கலன் / சாக்கு", "costPerDay": 2, "spoilagePct": 1.4 },
+        { "id": "ventilated", "nameEn": "Dry warehouse (godown)", "nameTa": "உலர் சேமிப்புக் கிடங்கு", "costPerDay": 4.2, "spoilagePct": 0.5 }
+      ],
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Madurai Millet Market",
+          "nameTa": "மதுரை சிறுதானிய சந்தை",
+          "shortEn": "Madurai",
+          "shortTa": "மதுரை",
+          "color": "#1f6b43",
+          "transportPerQtl": 50,
+          "todayPrice": 3980,
+          "history": [3760, 3790, 3820, 3860, 3890, 3920, 3950, 3980],
+          "forecast7d": { "low": 3910, "expected": 4240, "high": 4480 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Koyambedu Grain Market",
+          "nameTa": "கோயம்பேடு தானிய சந்தை",
+          "shortEn": "Koyambedu",
+          "shortTa": "கோயம்பேடு",
+          "color": "#b45309",
+          "transportPerQtl": 110,
+          "todayPrice": 4190,
+          "history": [3950, 3980, 4020, 4060, 4090, 4120, 4160, 4190],
+          "forecast7d": { "low": 4110, "expected": 4490, "high": 4720 }
+        }
+      ]
+    },
+    {
+      "id": "paddy",
+      "nameEn": "Paddy",
+      "nameTa": "நெல்",
+      "category": "grains",
+      "image": "images/paddy.jpg",
+      "icon": "🌾",
+      "forecastDays": 14,
+      "updatedDate": "2026-12-28",
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Tarpaulin / drying yard", "nameTa": "தார்ப்பாய் / உலர் களம்", "costPerDay": 2, "spoilagePct": 2 },
+        { "id": "ventilated", "nameEn": "Dry godown", "nameTa": "உலர் சேமிப்புக் கிடங்கு", "costPerDay": 4.5, "spoilagePct": 0.8 }
+      ],
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Thanjavur Paddy Market",
+          "nameTa": "தஞ்சாவூர் நெல் சந்தை",
+          "shortEn": "Thanjavur",
+          "shortTa": "தஞ்சாவூர்",
+          "color": "#1f6b43",
+          "transportPerQtl": 45,
+          "todayPrice": 2320,
+          "history": [2190, 2210, 2230, 2250, 2260, 2280, 2300, 2320],
+          "forecast7d": { "low": 2270, "expected": 2480, "high": 2620 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Trichy Regulated Market",
+          "nameTa": "திருச்சி ஒழுங்குமுறை விற்பனைக் கூடம்",
+          "shortEn": "Trichy",
+          "shortTa": "திருச்சி",
+          "color": "#b45309",
+          "transportPerQtl": 80,
+          "todayPrice": 2390,
+          "history": [2240, 2260, 2290, 2310, 2330, 2350, 2370, 2390],
+          "forecast7d": { "low": 2320, "expected": 2560, "high": 2710 }
+        }
+      ]
+    },
+    {
+      "id": "maize",
+      "nameEn": "Maize",
+      "nameTa": "மக்காச்சோளம்",
+      "category": "grains",
+      "image": "images/maize.jpg",
+      "icon": "🌽",
+      "forecastDays": 14,
+      "updatedDate": "2026-12-28",
+      "isSample": true,
+      "storageTypes": [
+        { "id": "open", "nameEn": "Dry gunny bags", "nameTa": "உலர்ந்த சாக்கு மூட்டை", "costPerDay": 2.1, "spoilagePct": 2.2 },
+        { "id": "ventilated", "nameEn": "Dry godown", "nameTa": "உலர் சேமிப்புக் கிடங்கு", "costPerDay": 4.2, "spoilagePct": 0.9 }
+      ],
+      "markets": [
+        {
+          "id": "market1",
+          "nameEn": "Virudhunagar Maize Mandi",
+          "nameTa": "விருதுநகர் மக்காச்சோள மண்டி",
+          "shortEn": "Virudhunagar",
+          "shortTa": "விருதுநகர்",
+          "color": "#1f6b43",
+          "transportPerQtl": 45,
+          "todayPrice": 2180,
+          "history": [2040, 2060, 2080, 2100, 2120, 2140, 2160, 2180],
+          "forecast7d": { "low": 2120, "expected": 2340, "high": 2480 }
+        },
+        {
+          "id": "market2",
+          "nameEn": "Madurai Regulated Market",
+          "nameTa": "மதுரை ஒழுங்குமுறை விற்பனைக் கூடம்",
+          "shortEn": "Madurai",
+          "shortTa": "மதுரை",
+          "color": "#b45309",
+          "transportPerQtl": 80,
+          "todayPrice": 2270,
+          "history": [2110, 2140, 2160, 2180, 2200, 2220, 2250, 2270],
+          "forecast7d": { "low": 2200, "expected": 2440, "high": 2590 }
+        }
+      ]
+    }
+  ]
+}
